@@ -7,18 +7,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#1B2430" />
+<meta name="color-scheme" content="only light" />
 <title>Hesap Kitap</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231B2430%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22%23C9A227%22>₺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231B2430'/><circle cx='32' cy='25' r='13' fill='%23E8CE6B'/><text x='32' y='31' font-size='17' font-weight='700' text-anchor='middle' fill='%231B2430' font-family='Georgia,serif'>₺</text><rect x='19' y='44' width='26' height='3.5' rx='1.75' fill='%23C9A227'/><rect x='24' y='51' width='16' height='3.5' rx='1.75' fill='%23C9A227' opacity='.55'/></svg>">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <style>
+  :root{color-scheme:only light;}
   *,*::before,*::after{box-sizing:border-box;}
-  body{margin:0;background:#F1ECE1;color:#1B2430;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  body{margin:0;background:#F1ECE1;color:#1B2430;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
   button,input{font-family:inherit;}
   button{border:none;cursor:pointer;background:none;color:inherit;}
   input{outline:none;}
-  .font-serif{font-family:Georgia,"Times New Roman",serif;}
+  .font-serif{font-family:'Playfair Display',Georgia,"Times New Roman",serif;}
   .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
 
   .flex{display:flex;} .flex-1{flex:1 1 0%;} .flex-wrap{flex-wrap:wrap;}
@@ -69,23 +74,23 @@
   .border-\[\#F1ECE1\]{border-color:#F1ECE1;}
   .rounded-lg{border-radius:0.5rem;} .rounded-md{border-radius:0.375rem;} .rounded-2xl{border-radius:1rem;} .rounded-full{border-radius:9999px;}
   .rounded-b-\[2rem\]{border-bottom-left-radius:2rem;border-bottom-right-radius:2rem;}
-  .shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,0.06);}
-  .shadow-md{box-shadow:0 4px 10px rgba(0,0,0,0.10);}
+  .shadow-sm{box-shadow:none;}
+  .shadow-md{box-shadow:0 2px 8px rgba(27,36,48,0.06);}
   .underline{text-decoration:underline;} .underline-offset-2{text-underline-offset:2px;}
 
-  .bg-white{background-color:#fff;} .bg-white\/60{background-color:rgba(255,255,255,0.6);}
+  .bg-white{background-color:#fff;} .bg-white\/60{background-color:#F5F3EC;}
   .bg-\[\#1B2430\]{background-color:#1B2430;}
   .bg-\[\#2F6E5C\]{background-color:#2F6E5C;}
   .bg-\[\#3A241D\]{background-color:#3A241D;}
   .bg-\[\#8A5FBF\]{background-color:#8A5FBF;}
-  .bg-\[\#F1ECE1\]{background-color:#F1ECE1;}
+  .bg-\[\#F1ECE1\]{background-color:#fff;border:1px solid #ECE7DA;}
   .text-white{color:#fff;}
   .text-\[\#1B2430\]{color:#1B2430;}
   .text-\[\#2F6E5C\]{color:#2F6E5C;}
   .text-\[\#4A4438\]{color:#4A4438;}
   .text-\[\#6B7280\]{color:#6B7280;}
   .text-\[\#8A5FBF\]{color:#8A5FBF;}
-  .text-\[\#8A8272\]{color:#8A8272;}
+  .text-\[\#8A8272\]{color:#6F6858;}
   .text-\[\#8A93A3\]{color:#8A93A3;}
   .text-\[\#B24C34\]{color:#B24C34;}
   .text-\[\#B24C34\]\/60{color:rgba(178,76,52,0.6);}
@@ -118,17 +123,164 @@
   .cursor-pointer{cursor:pointer;}
 
   .tema-koyu{background-color:#14181F !important;color:#EDEDED;}
-  .tema-koyu .bg-\[\#F1ECE1\]{background-color:#1E242E !important;}
+  .tema-koyu .bg-\[\#F1ECE1\]{background-color:#1E242E !important;border-color:#2A313D !important;}
+  .tema-koyu .bg-\[\#1B2430\]{background-color:#232B36 !important;}
   .tema-koyu .bg-white{background-color:#1A1F27 !important;}
   .tema-koyu .bg-white\/60{background-color:rgba(255,255,255,0.06) !important;}
   .tema-koyu .text-\[\#1B2430\]{color:#EDEDED !important;}
   .tema-koyu .text-\[\#4A4438\]{color:#D8D2C4 !important;}
   .tema-koyu .text-\[\#6B7280\]{color:#9AA1AC !important;}
   .tema-koyu .text-\[\#8A8272\]{color:#9A9284 !important;}
+  .tema-koyu .text-\[\#B24C34\]{color:#E1786A !important;}
+  .tema-koyu .text-\[\#B24C34\]\/60{color:rgba(225,120,106,0.85) !important;}
   .tema-koyu .border-\[\#D8D0BE\]{border-color:#333A46 !important;}
   .tema-koyu .border-\[\#F1ECE1\]{border-color:#2A313D !important;}
   .tema-koyu .shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,0.4);}
   .tema-koyu .shadow-md{box-shadow:0 4px 10px rgba(0,0,0,0.5);}
+
+  /* ====== Yeni tasarım katmanı ====== */
+  body{background:#F7F6F2;}
+  .w-11{width:2.75rem;} .h-11{height:2.75rem;} .flex-shrink-0{flex-shrink:0;}
+  .w-10{width:2.5rem;} .h-10{height:2.5rem;}
+  .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .line-through{text-decoration:line-through;}
+  .kart-cerceve{border:1px solid #ECE7DA;}
+  .tema-koyu .kart-cerceve{border-color:#2A313D;}
+  .ince-cizgi{border-top:1px solid #F1EEE7;}
+  .tema-koyu .ince-cizgi{border-color:#2A313D;}
+  .ince-cerceve{border:1px solid #F1EEE7;}
+  .tema-koyu .ince-cerceve{border-color:#2A313D;}
+
+  @keyframes gir{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .anim-gir{animation:gir .28s ease both;}
+
+  @keyframes cubuk{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  .cubuk-anim{transform-origin:left;animation:cubuk .6s cubic-bezier(.25,.8,.35,1) both;}
+
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:#CFC7B4;border-radius:8px;}
+  ::-webkit-scrollbar-thumb:hover{background:#B9B09B;}
+  ::-webkit-scrollbar-track{background:transparent;}
+
+  input:not([type="checkbox"]):not([type="radio"]),select{
+    background:#fff;border:1px solid #D8D0BE;border-radius:0.5rem;
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):focus,select:focus{border-color:#C9A227;box-shadow:0 0 0 3px rgba(201,162,39,0.14);}
+  input[type="checkbox"]{accent-color:#2F6E5C;width:15px;height:15px;cursor:pointer;}
+  .tema-koyu input:not([type="checkbox"]):not([type="radio"]),.tema-koyu select{background:#232B36;border-color:#3A4250;color:#EDEDED;}
+  .tema-koyu input::placeholder{color:#6E7683;}
+
+  .bg-white\/60{transition:background-color .15s ease;}
+  .bg-white\/60:hover{background-color:#F0EDE4;}
+
+  .kart-hover{transition:transform .18s ease,box-shadow .18s ease;}
+  .kart-hover:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,36,48,0.09);}
+
+  .alt-bar{
+    position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
+    width:min(26rem,calc(100vw - 1.25rem));z-index:60;display:flex;
+    background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid #EAE5DA;border-radius:9999px;padding:6px;
+    box-shadow:0 4px 18px rgba(27,36,48,0.10);
+  }
+  .alt-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:7px 2px 6px;border-radius:9999px;font-size:10px;font-weight:600;color:#6F6858;transition:all .15s ease;}
+  .alt-bar button .ikon{font-size:17px;line-height:1;transition:transform .15s ease;}
+  .alt-bar button:hover{color:#1B2430;}
+  .alt-bar button.aktif{background:#1B2430;color:#F1ECE1;transform:scale(1.03);}
+  .alt-bar button.aktif .ikon{transform:translateY(-1px) scale(1.1);}
+  .tema-koyu .alt-bar{background:rgba(18,22,29,0.94);border-color:#333A46;}
+  .tema-koyu .alt-bar button{color:#9AA1AC;}
+  .tema-koyu .alt-bar button:hover{color:#EDEDED;}
+  .tema-koyu .alt-bar button.aktif{background:#C9A227;color:#14181F;}
+
+  /* Eksik yardımcı sınıflar (kontrast düzeltmeleri) */
+  .kirmizi-tutar{color:#B24C34;}
+  .tema-koyu .kirmizi-tutar{color:#E1786A !important;}
+  .yesil-tutar{color:#2F6E5C;}
+  .tema-koyu .yesil-tutar{color:#7FBFA6 !important;}
+  .tema-koyu .text-\[\#2F6E5C\]{color:#7FBFA6 !important;}
+  .tema-koyu .text-\[\#8A5FBF\]{color:#C39EF0 !important;}
+  .tema-koyu .text-\[\#3E5C9A\]{color:#A9BDEF !important;}
+  .tema-koyu .text-\[\#7FBFA6\]{color:#7FBFA6 !important;}
+  .tema-koyu .text-\[\#B8B2A4\]{color:#B8B2A4 !important;}
+  .tema-koyu .text-\[\#C9A227\]{color:#E5C55C !important;}
+
+  /* Koyu temada satir ici renkli etiketleri aciga cek */
+  .tema-koyu [style^="color: rgb(47, 110, 92)"],.tema-koyu [style*="; color: rgb(47, 110, 92)"]{color:#7FBFA6 !important;}
+  .tema-koyu [style^="color: rgb(138, 95, 191)"],.tema-koyu [style*="; color: rgb(138, 95, 191)"]{color:#C39EF0 !important;}
+  .tema-koyu [style^="color: rgb(178, 51, 59)"],.tema-koyu [style*="; color: rgb(178, 51, 59)"]{color:#F0949C !important;}
+  .tema-koyu [style^="color: rgb(47, 143, 91)"],.tema-koyu [style*="; color: rgb(47, 143, 91)"]{color:#8FD9AE !important;}
+  .tema-koyu [style^="color: rgb(31, 122, 71)"],.tema-koyu [style*="; color: rgb(31, 122, 71)"]{color:#8FD9AE !important;}
+  .tema-koyu [style^="color: rgb(196, 48, 43)"],.tema-koyu [style*="; color: rgb(196, 48, 43)"]{color:#F5A29B !important;}
+  .tema-koyu [style^="color: rgb(62, 92, 154)"],.tema-koyu [style*="; color: rgb(62, 92, 154)"]{color:#A9BDEF !important;}
+  .tema-koyu [style^="color: rgb(201, 69, 122)"],.tema-koyu [style*="; color: rgb(201, 69, 122)"]{color:#F5A8CC !important;}
+  .tema-koyu [style^="color: rgb(62, 123, 154)"],.tema-koyu [style*="; color: rgb(62, 123, 154)"]{color:#A5D5EA !important;}
+  .tema-koyu [style^="color: rgb(178, 76, 52)"],.tema-koyu [style*="; color: rgb(178, 76, 52)"]{color:#E1786A !important;}
+  .tema-koyu [style^="color: rgb(107, 114, 128)"],.tema-koyu [style*="; color: rgb(107, 114, 128)"]{color:#B9C0CB !important;}
+  .tema-koyu [style^="color: rgb(201, 162, 39)"],.tema-koyu [style*="; color: rgb(201, 162, 39)"]{color:#E5C55C !important;}
+  .text-\[\#7FBFA6\]{color:#7FBFA6;}
+  .text-\[\#14181F\]{color:#14181F;}
+
+  /* Eksik yerlesim siniflari */
+  .justify-center{justify-content:center;}
+  .text-center{text-align:center;}
+  .text-base{font-size:1rem;line-height:1.5rem;}
+  .text-xl{font-size:1.25rem;line-height:1.75rem;}
+  .leading-tight{line-height:1.25;}
+  .h-full{height:100%;}
+  .pt-3{padding-top:0.75rem;}
+  .pt-5{padding-top:1.25rem;}
+  .pt-7{padding-top:1.75rem;}
+  .pb-2{padding-bottom:0.5rem;}
+  .pb-6{padding-bottom:1.5rem;}
+  .pb-32{padding-bottom:8rem;}
+  .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem;}
+  .mt-0\.5{margin-top:0.125rem;}
+  .mb-2\.5{margin-bottom:0.625rem;}
+  .gap-2\.5{gap:0.625rem;}
+  .gap-6{gap:1.5rem;}
+  .space-y-0\.5>*+*{margin-top:0.125rem;}
+  .space-y-2\.5>*+*{margin-top:0.625rem;}
+  .text-\[\#3E5C9A\]{color:#3E5C9A;}
+  .text-\[\#B8B2A4\]{color:#B8B2A4;}
+  .text-\[10px\]{font-size:10px;line-height:1.4;}
+  .text-\[13px\]{font-size:13px;line-height:1.5;}
+  .text-\[34px\]{font-size:34px;line-height:1.15;}
+  .border-\[\#E0D9C8\]{border-color:#E0D9C8;}
+  .ring-1{box-shadow:0 0 0 1px var(--ring-color,#C9A227);}
+  .ring-\[\#C9A227\]{--ring-color:#C9A227;}
+  .ring-\[\#8A5FBF\]{--ring-color:#8A5FBF;}
+  .ring-\[\#2F6E5C\]{--ring-color:#2F6E5C;}
+  .ring-\[\#3E5C9A\]{--ring-color:#3E5C9A;}
+  .bg-\[\#C9A227\]{background-color:#C9A227;}
+  .bg-\[\#3E5C9A\]{background-color:#3E5C9A;}
+  .bg-\[\#6B7280\]{background-color:#6B7280;}
+  .bg-\[\#C9A227\]\/15{background-color:rgba(201,162,39,0.15);}
+  .bg-\[\#8A5FBF\]\/15{background-color:rgba(138,95,191,0.15);}
+  .bg-\[\#2F6E5C\]\/15{background-color:rgba(47,110,92,0.15);}
+  .bg-\[\#3E5C9A\]\/15{background-color:rgba(62,92,154,0.15);}
+  .chip-altin{color:#8A6D1A;}
+  .chip-altin:hover{color:#6B5410;}
+  .tema-koyu .chip-altin{color:#C9A227;}
+  .chip-banka{border-color:#C9A227 !important;color:#8A6D1A;}
+  .chip-banka:hover{color:#6B5410;}
+  .tema-koyu .chip-banka{color:#C9A227;}
+  .chip-mavi{border-color:#3E5C9A !important;color:#3E5C9A;}
+  .tema-koyu .chip-mavi{color:#8FA8D8;}
+  .cubuk-iz{background-color:#F3F0E9;}
+  .tema-koyu .cubuk-iz{background-color:#2A313D;}
+  .grup-satir{background:#fff;}
+  .grup-satir-acik{background:#FAF8F2;}
+  .tema-koyu .grup-satir{background:#242C37;}
+  .tema-koyu .grup-satir-acik{background:#1D242E;}
+  .grafik-az{fill:#6F6858;font-family:'Inter',sans-serif;}
+  .tema-koyu .grafik-az{fill:#9A9284;}
+  .grafik-cizgi{stroke:#B9B09B;stroke-dasharray:3 3;}
+  .tema-koyu .grafik-cizgi{stroke:#4A5260;}
+  .istatistik-kutu{background:#F7F5EF;}
+  .tema-koyu .istatistik-kutu{background:#242C37;}
 </style>
 </head>
 <body>
@@ -136,6 +288,24 @@
 
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useMemo } = React;
+
+function Logo({ boyut = 40 }) {
+  return (
+    <svg width={boyut} height={boyut} viewBox="0 0 64 64" className="flex-shrink-0" aria-label="Hesap Kitap logosu">
+      <defs>
+        <linearGradient id="logo-altin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#E8CE6B" />
+          <stop offset="100%" stopColor="#C9A227" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="#1B2430" />
+      <circle cx="32" cy="25" r="13" fill="url(#logo-altin)" />
+      <text x="32" y="31" fontSize="17" fontWeight="700" textAnchor="middle" fill="#1B2430" fontFamily="Georgia, serif">₺</text>
+      <rect x="19" y="44" width="26" height="3.5" rx="1.75" fill="url(#logo-altin)" />
+      <rect x="24" y="51" width="16" height="3.5" rx="1.75" fill="url(#logo-altin)" opacity="0.55" />
+    </svg>
+  );
+}
 
 const tl = (n) =>
   (isFinite(n) ? n : 0).toLocaleString("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
@@ -186,12 +356,25 @@ function hesaplaAsgariOdemePlani({ bakiye, aylikFaizYuzde, asgariYuzde, tabanOde
 function sonrakiTekrarGunSayisi(gun) {
   if (!gun) return null;
   const bugun = new Date();
+  if (gun === "son") {
+    // Ayın son günü: bu ayın son günü geçmişse (bugün son gün değilse) gelecek ayın son günü
+    let hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 1, 0);
+    if (hedef < new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) {
+      hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 2, 0);
+    }
+    return Math.round((hedef - new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) / 86400000);
+  }
   let hedef = new Date(bugun.getFullYear(), bugun.getMonth(), gun);
   if (hedef < new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) {
     hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 1, gun);
   }
   return Math.round((hedef - new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) / 86400000);
 }
+
+// "son" değerini sıralamada ayın son günü (31) gibi davrandığımız değer
+const gunSiralamaDegeri = (gun) => (gun === "son" ? 32 : gun);
+// Görüntüleme etiketi: "her ayın 5'i" / "her ayın son günü"
+const gunEtiketi = (gun) => (gun === "son" ? "son günü" : `${gun}'i`);
 
 const BANKALAR = ["Ziraat Bankası","İş Bankası","Garanti BBVA","Akbank","Yapı Kredi","Halkbank","VakıfBank","Denizbank","QNB","TEB"];
 
@@ -239,21 +422,21 @@ async function pdfMetniCikar(dosya) {
 
 function turkceSayiCoz(str) {
   if (!str) return null;
-  let s = str.trim().replace(/[₺TL\s]/gi, "");
+  let s = str.trim().replace(/[₺TL\s*]/gi, "");
   if (/,\d{1,2}$/.test(s)) { s = s.replace(/\./g, "").replace(",", "."); } else { s = s.replace(/,/g, ""); }
   const n = parseFloat(s);
   return isNaN(n) ? null : n;
 }
 
 const HARCAMA_KATEGORILERI = [
-  { id: "yakit", label: "Yakıt", renk: "#C9A227", anahtarlar: ["SHELL", "BP ", "OPET", "PETROL OFIS", "PETROL OFİS", " TOTAL ", "AYTEMIZ", "ALFA GAZ", "GO ENERJI", "AKARYAKIT"] },
+  { id: "yakit", label: "Yakıt", renk: "#C9A227", anahtarlar: ["SHELL", "BP ", "OPET", "PETROL", "AKARYAKIT", "ENERJI", "AYTEMIZ", "ALFA GAZ", "GO ENERJI"] },
   { id: "arac-gideri", label: "Araç Giderleri", renk: "#2F6E5C", anahtarlar: [] },
   { id: "market", label: "Market", renk: "#7A6BB0", anahtarlar: ["MIGROS", "CARREFOUR", "BIM ", "A101", "ŞOK ", "SOK MARKET", "METRO GROSS", "MACROCENTER"] },
-  { id: "abonelik", label: "Abonelik", renk: "#8A5FBF", anahtarlar: ["NETFLIX", "SPOTIFY", "YOUTUBE", "DISNEY", "APPLE.COM", "AMAZON PRIME", "STORYTEL", "BLUTV", "EXXEN", "GAIN"] },
-  { id: "yeme-icme", label: "Yeme-İçme", renk: "#B24C34", anahtarlar: ["YEMEKSEPETI", "GETIR YEMEK", "STARBUCKS", "CAFE", "KAHVE", "RESTORAN", "LOKANTA", "BURGER", "PIZZA", "DONER", "DÖNER"] },
+  { id: "abonelik", label: "Abonelik", renk: "#8A5FBF", anahtarlar: ["NETFLIX", "SPOTIFY", "YOUTUBE", "DISNEY", "APPLE", "AMAZON PRIME", "STORYTEL", "BLUTV", "EXXEN", "GAIN", "GOOGLE"] },
+  { id: "yeme-icme", label: "Yeme-İçme", renk: "#B24C34", anahtarlar: ["YEMEKSEPETI", "UBER EATS", "GETIR", "STARBUCKS", "CAFE", "COFFEE", "KAHVE", "RESTORAN", "LOKANTA", "BURGER", "PIZZA", "DONER", "DÖNER", "NESS OTOMAT"] },
   { id: "giyim", label: "Giyim", renk: "#3E5C9A", anahtarlar: ["LCWAIKIKI", "LC WAIKIKI", "KOTON", "ZARA", "H&M", "DEFACTO", "MAVI ", "PULL AND BEAR", "BERSHKA"] },
   { id: "fatura", label: "Fatura", renk: "#6B7280", anahtarlar: ["TURKCELL", "VODAFONE", "TURK TELEKOM", "TÜRK TELEKOM", "ELEKTRIK", "ELEKTRİK", "DOGALGAZ", "DOĞALGAZ", "SU IDARESI", "SU İDARESİ", "ASKI", "IGDAS", "İGDAŞ"] },
-  { id: "eticaret", label: "E-ticaret", renk: "#C9457A", anahtarlar: ["TRENDYOL", "HEPSIBURADA", "N11", "AMAZON.COM.TR", "ÇIÇEKSEPETI", "ÇİÇEKSEPETİ"] },
+  { id: "eticaret", label: "E-ticaret", renk: "#C9457A", anahtarlar: ["TRENDYOL", "HEPSIBURADA", "N11", "AMAZON", "TEMU", "ÇIÇEKSEPETİ"] },
   { id: "diger", label: "Diğer", renk: "#8A8272", anahtarlar: [] },
 ];
 
@@ -267,8 +450,12 @@ function harcamaKategorisiBul(aciklama) {
   return "diger";
 }
 
+// İşyeri hafızası: kullanıcı bir işyerini elle sınıflandırdığında kalıcı olarak hatırlanır
+const isyeriAnahtari = (aciklama) => aciklama.toLocaleUpperCase("tr-TR").replace(/\s+/g, " ").trim();
+
 function islemSatirlariCikar(metin) {
-  const atlaDeseni = /toplam|asgari|bor[çc]|limit\b|genel\b|sayfa\b|devir\b|hesap\s*[öo]zeti|kesim\s*tarihi|son\s*[öo]deme|faiz\s*oran|kkdf|bsmv|vergi|puan\b|ekstre\s*no|m[üu][şs]teri\s*no|kart\s*no|iban/i;
+  // Küçük harfli desen: satırlar Türkçe yereline göre küçültülerek test edilir (İ/i sorunu yaşanmasın)
+  const atlaDeseni = /toplam|asgari|bor[çc]|limit\b|genel\b|sayfa\b|devir\b|bakiye|taksitli|hesap\s*[öo]zet|kesim\s*tarihi|son\s*[öo]deme|faiz|kkdf|bsmv|vergi|puan|ekstre\s*no|m[üu]steri|kart\s*no|iban|aktar[ıi]m|fz\s*:/;
   const tarihBasiDeseni = /^(\d{1,2}[.\/]\d{1,2}[.\/]\d{2,4})\s+/;
   const tarihGenelDeseni = /\b\d{1,2}[.\/]\d{1,2}[.\/]\d{2,4}\b/g;
   const taksitDeseni = /\(?\b(\d{1,2})\s*\/\s*(\d{1,2})\b\)?/g;
@@ -279,11 +466,14 @@ function islemSatirlariCikar(metin) {
   for (const satirHam of satirlar) {
     let satir = satirHam.trim();
     if (!satir || satir.length < 6) continue;
-    if (atlaDeseni.test(satir)) continue;
 
-    let tarih = null;
+    // İşlem satırları tarihle başlar; başlık/mesaj/uyarı satırlarını böyle eleriz
     const tarihE = satir.match(tarihBasiDeseni);
-    if (tarihE) tarih = tarihE[1];
+    if (!tarihE) continue;
+    const tarih = tarihE[1];
+
+    if (atlaDeseni.test(satir.toLocaleLowerCase("tr-TR"))) continue;
+    if (/-\s*\d/.test(satir)) continue; // negatif tutarlı satırlar ödeme/transferdir, gider değildir
 
     satir = satir.replace(tarihGenelDeseni, " ");
 
@@ -300,17 +490,24 @@ function islemSatirlariCikar(metin) {
       }
     }
 
+    // "(1.790,00)" gibi parantezli taksit toplamını ve "taksidi" yazısını temizle
+    satir = satir.replace(/\(\s*[\d.,]+\s*\)/g, " ").replace(/taksidi/gi, " ");
+
     const sayilar = [...satir.matchAll(sayiDeseni)];
     if (sayilar.length === 0) continue;
-    const sonSayi = sayilar[sayilar.length - 1];
-    let aciklama = satir.slice(0, sonSayi.index).trim();
+    // Tutar: satırdaki en büyük sayı (sondaki küçük maxipuan/puan kolonunu eler)
+    let tutarEslesme = sayilar[0];
+    for (const s of sayilar) {
+      if (turkceSayiCoz(s[1]) > turkceSayiCoz(tutarEslesme[1])) tutarEslesme = s;
+    }
+    let aciklama = satir.slice(0, tutarEslesme.index).trim();
     aciklama = aciklama
       .replace(/\bTAKS[İI]T\b/gi, " ")
       .replace(/\bPE[ŞS][İI]N\b/gi, " ")
       .replace(/[-*]{2,}/g, " ")
       .replace(/\s{2,}/g, " ")
       .trim();
-    const tutar = turkceSayiCoz(sonSayi[1]);
+    const tutar = turkceSayiCoz(tutarEslesme[1]);
 
     if (!tutar || tutar <= 0 || tutar > 500000) continue;
     if (!aciklama || !/[a-zA-ZğüşıöçĞÜŞİÖÇ]{3,}/.test(aciklama)) continue;
@@ -321,11 +518,18 @@ function islemSatirlariCikar(metin) {
 }
 
 function ekstreVerisiCikar(metin) {
-  const sonuc = { banka: null, bakiye: null, asgariOdemeYuzdesi: null, faizYuzdesi: null, sonOdemeGunu: null };
+  const sonuc = { banka: null, bakiye: null, asgariOdemeYuzdesi: null, faizYuzdesi: null, vergiYuzdesi: null, sonOdemeGunu: null };
   const buyukMetin = metin.toLocaleUpperCase("tr-TR");
-  for (const b of BANKALAR) {
-    const ilkKelime = b.split(" ")[0].toLocaleUpperCase("tr-TR");
-    if (buyukMetin.includes(ilkKelime)) { sonuc.banka = b; break; }
+  const kucukMetin = metin.toLocaleLowerCase("tr-TR");
+
+  if (kucukMetin.includes("isbank") || kucukMetin.includes("iş bankası")) {
+    sonuc.banka = "İş Bankası";
+  } else {
+    for (const b of BANKALAR) {
+      const ilkKelime = b.split(" ")[0].toLocaleUpperCase("tr-TR");
+      if (ilkKelime === "İŞ") continue; // "iş" kelimesi her ekstrede geçebilir; yukarıda isbank ile yakalanır
+      if (buyukMetin.includes(ilkKelime)) { sonuc.banka = b; break; }
+    }
   }
 
   const dene = (desenler) => {
@@ -338,22 +542,33 @@ function ekstreVerisiCikar(metin) {
 
   sonuc.bakiye = turkceSayiCoz(dene([
     /d[öo]nem\s*borcu\s*[:\-]?\s*([\d.,]+)/i,
-    /toplam\s*bor[çc]\s*[:\-]?\s*([\d.,]+)/i,
     /hesap\s*[öo]zeti\s*borcu\s*[:\-]?\s*([\d.,]+)/i,
+    /toplam\s*bor[çc]\s*[:\-]?\s*([\d.,]+)/i,
     /[öo]denecek\s*tutar\s*[:\-]?\s*([\d.,]+)/i,
     /g[üu]ncel\s*bor[çc]\s*[:\-]?\s*([\d.,]+)/i,
   ]));
 
-  const asgariTutar = turkceSayiCoz(dene([/asgari\s*[öo]deme\s*tutar[ıi]\s*[:\-]?\s*([\d.,]+)/i]));
+  const asgariTutar = turkceSayiCoz(dene([
+    /asgari\s*tutar[ıi]?\s*[:\-]?\s*\*?\s*([\d.,]+)/i,
+    /asgari\s*[öo]deme\s*tutar[ıi]\s*[:\-]?\s*([\d.,]+)/i,
+  ]));
   sonuc.asgariOdemeYuzdesi = turkceSayiCoz(dene([/asgari\s*[öo]deme\s*oran[ıi]\s*[:\-]?\s*%?\s*([\d.,]+)/i]));
   if (!sonuc.asgariOdemeYuzdesi && asgariTutar && sonuc.bakiye) {
     sonuc.asgariOdemeYuzdesi = Math.round((asgariTutar / sonuc.bakiye) * 100);
   }
 
   sonuc.faizYuzdesi = turkceSayiCoz(dene([
+    /Ayl[ıi]k[^\d%]*%?\s*([\d.,]+)/,
     /ayl[ıi]k\s*akdi\s*faiz\s*oran[ıi]\s*[:\-]?\s*%?\s*([\d.,]+)/i,
     /faiz\s*oran[ıi]\s*[:\-]?\s*%?\s*([\d.,]+)/i,
   ]));
+
+  // İş Bankası faiz satırından KKDF+BSMV oranını türet: "FZ:2,426.88 VR/FN:728.06" -> ~%30
+  const fz = turkceSayiCoz((metin.match(/FZ\s*[:=]?\s*([\d.,]+)/i) || [])[1]);
+  const vr = turkceSayiCoz((metin.match(/VR\s*\/\s*FN\s*[:=]?\s*([\d.,]+)/i) || [])[1]);
+  if (fz && vr && fz > 0 && vr / fz <= 1) {
+    sonuc.vergiYuzdesi = Math.round((vr / fz) * 100);
+  }
 
   const tarihE = metin.match(/son\s*[öo]deme\s*tarihi\s*[:\-]?\s*(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})/i);
   if (tarihE) sonuc.sonOdemeGunu = parseInt(tarihE[1], 10);
@@ -374,7 +589,7 @@ const ARAC_KATEGORILERI = [
 
 const POPULER_ABONELIKLER = [
   { ad: "Netflix", renk: "#B2333B" },
-  { ad: "Spotify", renk: "#2F8F5B" },
+  { ad: "Spotify", renk: "#1F7A47" },
   { ad: "YouTube Premium", renk: "#C4302B" },
   { ad: "Disney+", renk: "#3E5C9A" },
   { ad: "Apple Music", renk: "#C9457A" },
@@ -451,15 +666,16 @@ function KalemListesi({ baslik, renk, kalemler, onEkle, onGuncelle, onSil, emoji
   const [ad, setAd] = useState("");
   const [tutar, setTutar] = useState("");
   const [gun, setGun] = useState("");
+  const [sonGun, setSonGun] = useState(false);
   const [duzenlenenId, setDuzenlenenId] = useState(null);
 
-  const formuTemizle = () => { setAd(""); setTutar(""); setGun(""); setDuzenlenenId(null); };
-  const duzenlemeyeBasla = (k) => { setDuzenlenenId(k.id); setAd(k.ad); setTutar(String(k.tutar)); setGun(k.gun ? String(k.gun) : ""); };
+  const formuTemizle = () => { setAd(""); setTutar(""); setGun(""); setSonGun(false); setDuzenlenenId(null); };
+  const duzenlemeyeBasla = (k) => { setDuzenlenenId(k.id); setAd(k.ad); setTutar(String(k.tutar)); setGun(k.gun && k.gun !== "son" ? String(k.gun) : ""); setSonGun(k.gun === "son"); };
 
   const kaydet = () => {
     const t = parseFloat(tutar.replace(",", "."));
     if (!ad.trim() || !t || t <= 0) return;
-    const veri = { id: duzenlenenId || uid(), ad: ad.trim(), tutar: t, gun: gun ? parseInt(gun, 10) : null };
+    const veri = { id: duzenlenenId || uid(), ad: ad.trim(), tutar: t, gun: sonGun ? "son" : (gun ? parseInt(gun, 10) : null) };
     if (duzenlenenId) onGuncelle(veri); else onEkle(veri);
     formuTemizle();
   };
@@ -470,16 +686,21 @@ function KalemListesi({ baslik, renk, kalemler, onEkle, onGuncelle, onSil, emoji
     <div className="rounded-2xl bg-[#F1ECE1] p-5 shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2"><span>{emoji}</span><h3 className="font-semibold text-[#1B2430] tracking-tight">{baslik}</h3></div>
-        <span className="font-mono text-sm font-semibold" style={{ color: renk }}>{tl(toplam)}</span>
+        <span className={"font-mono text-sm font-semibold " + (renk === "#2F6E5C" ? "yesil-tutar" : "kirmizi-tutar")}>{tl(toplam)}</span>
       </div>
 
       <div className="space-y-2 mb-4 max-h-48 overflow-y-auto">
-        {kalemler.length === 0 && <p className="text-sm text-[#8A8272] italic">Henüz kalem eklenmedi.</p>}
+        {kalemler.length === 0 && (
+          <div className="text-center py-3">
+            <p className="text-xl mb-1">🗒️</p>
+            <p className="text-xs text-[#8A8272]">Henüz kalem yok — ilkini aşağıdan ekle.</p>
+          </div>
+        )}
         {kalemler.map((k) => (
           <div key={k.id} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${duzenlenenId === k.id ? "bg-[#C9A227]/15 ring-1 ring-[#C9A227]" : "bg-white/60"}`}>
             <div>
               <span className="text-[#1B2430]">{k.ad}</span>
-              {k.gun && <span className="ml-2 text-[11px] text-[#8A8272]">· her ayın {k.gun}'i</span>}
+              {k.gun && <span className="ml-2 text-[11px] text-[#8A8272]">· her ayın {gunEtiketi(k.gun)}</span>}
             </div>
             <div className="flex items-center gap-3">
               <span className="font-mono text-[#4A4438]">{tl(k.tutar)}</span>
@@ -500,8 +721,12 @@ function KalemListesi({ baslik, renk, kalemler, onEkle, onGuncelle, onSil, emoji
       </div>
       <div className="flex gap-2">
         <input value={gun} onChange={(e) => setGun(e.target.value.replace(/\D/g, "").slice(0, 2))} inputMode="numeric"
-          placeholder="Her ay tekrar günü (opsiyonel, ör. 1)"
-          className="flex-1 min-w-0 rounded-lg border border-[#D8D0BE] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A227]" />
+          disabled={sonGun} placeholder={sonGun ? "Ayın son günü seçili 📅" : "Her ay tekrar günü (opsiyonel, ör. 1)"}
+          className={"flex-1 min-w-0 rounded-lg border border-[#D8D0BE] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A227] " + (sonGun ? "opacity-50" : "")} />
+        <button onClick={() => { setSonGun((s) => !s); setGun(""); }} title="Her ayın son gününde tekrarlanır (28, 30 veya 31 olur)"
+          className={"flex-shrink-0 rounded-lg px-2.5 text-[11px] font-semibold border active:scale-95 " + (sonGun ? "text-[#14181F] border-[#C9A227] istatistik-kutu" : "text-[#6B7280] border-[#D8D0BE]")}>
+          📅 Son Gün
+        </button>
         {duzenlenenId && <button onClick={formuTemizle} className="rounded-lg px-3 text-[#6B7280] border border-[#D8D0BE] active:scale-95">✕</button>}
         <button onClick={kaydet} className="rounded-lg px-3 text-white active:scale-95" style={{ backgroundColor: renk }}>{duzenlenenId ? "✓" : "+"}</button>
       </div>
@@ -545,14 +770,19 @@ function AbonelikBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
       <div className="flex flex-wrap gap-2 mb-4">
         {POPULER_ABONELIKLER.map((p) => (
           <button key={p.ad} onClick={() => setAd(p.ad)} className="text-xs px-3 py-1.5 rounded-full border"
-            style={{ borderColor: p.renk, color: ad === p.ad ? "white" : p.renk, backgroundColor: ad === p.ad ? p.renk : "transparent" }}>
+            style={{ borderColor: p.renk, color: ad === p.ad ? (p.renk === "#C9A227" ? "#14181F" : "white") : p.renk, backgroundColor: ad === p.ad ? p.renk : "transparent" }}>
             {p.ad}
           </button>
         ))}
       </div>
 
       <div className="space-y-2 mb-4 max-h-52 overflow-y-auto">
-        {siraliKalemler.length === 0 && <p className="text-sm text-[#8A8272] italic">Henüz abonelik eklenmedi.</p>}
+        {siraliKalemler.length === 0 && (
+          <div className="text-center py-3">
+            <p className="text-xl mb-1">🔁</p>
+            <p className="text-xs text-[#8A8272]">Henüz abonelik yok — popüler olanlardan hızlıca ekle.</p>
+          </div>
+        )}
         {siraliKalemler.map((k) => {
           const kalanGun = sonrakiTekrarGunSayisi(k.gun);
           const yakinda = kalanGun !== null && kalanGun <= 7;
@@ -652,7 +882,12 @@ function AracGiderBolumu({ kalemler, kartKalemleri, onEkle, onGuncelle, onSil })
       )}
 
       <div className="space-y-2 mb-4 max-h-52 overflow-y-auto">
-        {tumKalemler.length === 0 && <p className="text-sm text-[#8A8272] italic">Henüz araç gideri eklenmedi.</p>}
+        {tumKalemler.length === 0 && (
+          <div className="text-center py-3">
+            <p className="text-xl mb-1">🚗</p>
+            <p className="text-xs text-[#8A8272]">Henüz araç gideri yok — yakıt, bakım, sigorta ekleyebilirsin.</p>
+          </div>
+        )}
         {tumKalemler.map((k) => {
           const katInfo = ARAC_KATEGORILERI.find((x) => x.id === k.kategori) || ARAC_KATEGORILERI[4];
           if (k.kartKaynakli) {
@@ -687,7 +922,7 @@ function AracGiderBolumu({ kalemler, kartKalemleri, onEkle, onGuncelle, onSil })
       <div className="flex flex-wrap gap-1.5 mb-2">
         {ARAC_KATEGORILERI.map((k) => (
           <button key={k.id} onClick={() => setKategori(k.id)} className="text-xs px-2.5 py-1 rounded-full border"
-            style={{ borderColor: k.renk, color: kategori === k.id ? "white" : k.renk, backgroundColor: kategori === k.id ? k.renk : "transparent" }}>
+            style={{ borderColor: k.renk, color: kategori === k.id ? (k.renk === "#C9A227" ? "#14181F" : "white") : k.renk, backgroundColor: kategori === k.id ? k.renk : "transparent" }}>
             {k.label}
           </button>
         ))}
@@ -728,6 +963,9 @@ function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
   };
 
   const toplam = kalemler.reduce((s, k) => s + k.tutar, 0);
+  const kalanBakiye = kalemler.filter((k) => k.kalanTaksit).reduce((s, k) => s + k.tutar * k.kalanTaksit, 0);
+  const kalanSayili = kalemler.filter((k) => k.kalanTaksit).length;
+  const enYakinGun = kalemler.map((k) => sonrakiTekrarGunSayisi(k.gun)).filter((g) => g !== null).sort((a, b) => a - b)[0] || null;
   const sirali = [...kalemler].sort((a, b) => {
     const ga = sonrakiTekrarGunSayisi(a.gun), gb = sonrakiTekrarGunSayisi(b.gun);
     if (ga === null) return 1;
@@ -742,8 +980,32 @@ function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
         <span className="font-mono text-sm font-semibold text-[#3E5C9A]">{tl(toplam)}/ay</span>
       </div>
 
+      {kalemler.length > 0 && (
+        <div className="rounded-xl bg-white p-3 mb-4 anim-gir">
+          <div className="flex gap-4">
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] text-[#8A8272]">Aylık taksit</p>
+              <p className="font-mono text-sm font-semibold text-[#3E5C9A] tabular-nums">{tl(toplam)}</p>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] text-[#8A8272]">Kalan bakiye{kalanSayili > 0 && kalanSayili < kalemler.length ? " (kısmi)" : ""}</p>
+              <p className="font-mono text-sm font-semibold text-[#1B2430] tabular-nums">{kalanSayili > 0 ? tl(kalanBakiye) : "—"}</p>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] text-[#8A8272]">Son ödeme</p>
+              <p className="font-mono text-sm font-semibold text-[#1B2430]">{enYakinGun === null ? "—" : enYakinGun === 0 ? "bugün" : `${enYakinGun} gün`}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="space-y-2 mb-4 max-h-56 overflow-y-auto">
-        {sirali.length === 0 && <p className="text-sm text-[#8A8272] italic">Henüz kredi eklenmedi.</p>}
+        {sirali.length === 0 && (
+          <div className="text-center py-3">
+            <p className="text-xl mb-1">🏦</p>
+            <p className="text-xs text-[#8A8272]">Henüz kredi yok — taksitlerini takibe al.</p>
+          </div>
+        )}
         {sirali.map((k) => {
           const kalanGun = sonrakiTekrarGunSayisi(k.gun);
           const yakinda = kalanGun !== null && kalanGun <= 7;
@@ -764,6 +1026,10 @@ function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
                   </span>
                 )}
                 {k.kalanTaksit && <span className="text-[11px] text-[#8A8272]">· {k.kalanTaksit} taksit kaldı</span>}
+                {k.kalanTaksit > 0 && (
+                  <button onClick={() => onGuncelle({ ...k, kalanTaksit: k.kalanTaksit - 1 })}
+                    className="text-[11px] font-medium text-[#2F6E5C] hover:underline ml-auto">✓ Taksit ödendi</button>
+                )}
               </div>
             </div>
           );
@@ -773,8 +1039,8 @@ function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
       {duzenlenenId && <p className="text-[11px] text-[#3E5C9A] font-medium mb-1.5">Kredi düzenleniyor</p>}
       <div className="flex flex-wrap gap-1.5 mb-2">
         {BANKALAR.map((b) => (
-          <button key={b} onClick={() => setBanka(b)} className="text-xs px-2.5 py-1 rounded-full border"
-            style={{ borderColor: "#3E5C9A", color: banka === b ? "white" : "#3E5C9A", backgroundColor: banka === b ? "#3E5C9A" : "transparent" }}>
+          <button key={b} onClick={() => setBanka(b)} className="text-xs px-2.5 py-1 rounded-full border chip-mavi"
+            style={{ backgroundColor: banka === b ? "#3E5C9A" : "transparent", color: banka === b ? "white" : undefined }}>
             {b}
           </button>
         ))}
@@ -799,15 +1065,32 @@ function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
   );
 }
 
-function KrediKartiSatiri({ kart, onSil, acik, onToggle, onDuzenleBaslat, onKategoriDegistir, onIslemGuncelle, onIslemSil, onIslemEkle }) {
+function KrediKartiSatiri({ kart, onSil, acik, onToggle, onDuzenleBaslat, onKategoriDegistir, onIslemGuncelle, onIslemSil, onIslemEkle, onOdemeKaydet, isyeriHafiza, onHafizaEkle, onHafizaSil }) {
+  const [odeme, setOdeme] = useState("");
+  const [odemeMesaji, setOdemeMesaji] = useState(null);
   const plan = useMemo(() => hesaplaAsgariOdemePlani({
     bakiye: kart.bakiye, aylikFaizYuzde: kart.faiz, asgariYuzde: kart.asgariYuzde, tabanOdeme: 0, vergiYuzde: kart.vergiYuzde,
   }), [kart.bakiye, kart.faiz, kart.asgariYuzde, kart.vergiYuzde]);
+  const asgariTutar = Math.max(kart.bakiye * kart.asgariYuzde / 100, 0);
+  const faizMaliyeti = kart.bakiye * kart.faiz / 100;
   const grafikVerisi = plan.rows.filter((_, i) => i % Math.ceil(plan.rows.length / 40 || 1) === 0);
   const kalanGun = sonrakiTekrarGunSayisi(kart.gun);
   const yakinda = kalanGun !== null && kalanGun <= 7;
   const taksitliIslemler = (kart.islemler || []).filter((i) => i.taksit);
   const toplamTaksitTutari = taksitliIslemler.reduce((s, i) => s + i.tutar, 0);
+
+  // Ödeme sonrası hesap: kalan bakiye, işlenecek faiz, sonraki dönem asgarisi
+  const odemeYap = (hamTutar) => {
+    const tutar = Math.min(Math.max(hamTutar, 0), kart.bakiye);
+    if (!(tutar > 0)) return;
+    onOdemeKaydet(kart.id, tutar);
+    setOdeme("");
+    const kalan = Math.max(kart.bakiye - tutar, 0);
+    const faiz = kalan * kart.faiz / 100;
+    const vergiliFaiz = faiz * (1 + (kart.vergiYuzde || 0) / 100);
+    const sonrakiAsgari = (kalan + vergiliFaiz) * kart.asgariYuzde / 100;
+    setOdemeMesaji({ odenen: tutar, kalan, faiz: vergiliFaiz, sonrakiAsgari, tamKapandi: kalan <= 0.5 });
+  };
 
   return (
     <div className="rounded-2xl bg-white shadow-sm overflow-hidden">
@@ -853,6 +1136,63 @@ function KrediKartiSatiri({ kart, onSil, acik, onToggle, onDuzenleBaslat, onKate
             {kart.gun && <span>Ödeme günü: {kart.gun}</span>}
           </div>
 
+          <div className="flex items-center justify-between rounded-xl px-3 py-2.5 bg-[#C9A227]/10">
+            <div>
+              <p className="text-[11px] text-[#8A8272]">Bu ay ödenecek asgari</p>
+              <p className="font-mono text-sm font-semibold text-[#1B2430] tabular-nums">{tl(asgariTutar)}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-[11px] text-[#8A8272]">Bu ay faiz maliyeti</p>
+              <p className="font-mono text-sm font-semibold text-[#B24C34] tabular-nums">{tl(faizMaliyeti)}</p>
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <input value={odeme} onChange={(e) => setOdeme(e.target.value)} inputMode="decimal" placeholder="Ödeme tutarı ₺ (bakiyeden düşülür)"
+              className="flex-1 min-w-0 text-xs rounded-lg border border-[#D8D0BE] bg-white px-3 py-2" />
+            <button onClick={() => odemeYap(parseFloat(odeme.replace(",", ".")))}
+              className="rounded-lg px-3 text-white text-sm font-medium bg-[#1B2430] active:scale-95">💸 Öde</button>
+          </div>
+
+          <div className="flex gap-2">
+            <button onClick={() => odemeYap(asgariTutar)} disabled={asgariTutar <= 0}
+              className="flex-1 rounded-lg py-2 text-xs font-semibold bg-[#C9A227] text-[#14181F] active:scale-95">
+              💵 Asgari Öde · {tl(asgariTutar)}
+            </button>
+            <button onClick={() => odemeYap(kart.bakiye)} disabled={kart.bakiye <= 0}
+              className="flex-1 rounded-lg py-2 text-xs font-semibold bg-[#2F6E5C] text-white active:scale-95">
+              🎉 Tam Öde · {tl(kart.bakiye)}
+            </button>
+          </div>
+
+          {odemeMesaji && (
+            <div className="rounded-xl p-3 bg-[#2F6E5C]/15 anim-gir">
+              <div className="flex items-center justify-between mb-1.5">
+                <p className="text-xs font-semibold text-[#2F6E5C]">✅ Ödeme alındı — {tl(odemeMesaji.odenen)}</p>
+                <button onClick={() => setOdemeMesaji(null)} className="text-[#6B7280] text-[11px]" title="Kapat">✕</button>
+              </div>
+              {odemeMesaji.tamKapandi ? (
+                <p className="text-[11px] text-[#2F6E5C] font-medium leading-relaxed">🎉 Borç tamamen kapandı! Yeni dönem faiz işlemeyecek, sonraki dönem asgarisi ₺0 olacak.</p>
+              ) : (
+                <div className="space-y-0.5 text-[11px]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#8A8272]">Kalan bakiye</span>
+                    <span className="font-mono text-[#4A4438] tabular-nums">{tl(odemeMesaji.kalan)}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#8A8272]">Bu dönem işlenecek faiz (KKDF+BSMV dâhil, %{kart.faiz} + %{kart.vergiYuzde})</span>
+                    <span className="font-mono text-[#B24C34] tabular-nums">{tl(odemeMesaji.faiz)}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#8A8272]">Sonraki dönem tahmini asgari ödeme</span>
+                    <span className="font-mono text-[#1B2430] font-semibold tabular-nums">{tl(odemeMesaji.sonrakiAsgari)}</span>
+                  </div>
+                  <p className="text-[10px] text-[#8A8272] pt-1">💡 Tam ödersen bu faiz sıfırlanır; asgari ödersen kalan tutara faiz işleyip borç uzar.</p>
+                </div>
+              )}
+            </div>
+          )}
+
           {taksitliIslemler.length > 0 && (
             <div className="rounded-xl bg-[#1B2430] p-4">
               <p className="text-[11px] uppercase tracking-wider text-[#8A93A3] mb-1">Bu Ayki Toplam Taksit Tutarı</p>
@@ -862,7 +1202,8 @@ function KrediKartiSatiri({ kart, onSil, acik, onToggle, onDuzenleBaslat, onKate
           )}
 
           <HarcamaRaporu islemler={kart.islemler} onKategoriDegistir={(aciklama, kategori) => onKategoriDegistir(kart.id, aciklama, kategori)}
-            onIslemGuncelle={onIslemGuncelle} onIslemSil={onIslemSil} onIslemEkle={onIslemEkle} />
+            onIslemGuncelle={onIslemGuncelle} onIslemSil={onIslemSil} onIslemEkle={onIslemEkle}
+            isyeriHafiza={isyeriHafiza} onHafizaEkle={onHafizaEkle} onHafizaSil={onHafizaSil} />
 
           <button onClick={() => onDuzenleBaslat(kart)} className="w-full flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium text-[#1B2430] border border-[#D8D0BE] active:scale-95">
             ✏️ Bu Kartı Düzenle
@@ -873,7 +1214,7 @@ function KrediKartiSatiri({ kart, onSil, acik, onToggle, onDuzenleBaslat, onKate
   );
 }
 
-function HarcamaRaporu({ islemler, onKategoriDegistir, onIslemGuncelle, onIslemSil, onIslemEkle }) {
+function HarcamaRaporu({ islemler, onKategoriDegistir, onIslemGuncelle, onIslemSil, onIslemEkle, isyeriHafiza, onHafizaEkle, onHafizaSil }) {
   const [acik, setAcik] = useState(false);
   const [duzenlenenId, setDuzenlenenId] = useState(null);
   const [duzAciklama, setDuzAciklama] = useState("");
@@ -882,6 +1223,25 @@ function HarcamaRaporu({ islemler, onKategoriDegistir, onIslemGuncelle, onIslemS
   const [manAciklama, setManAciklama] = useState("");
   const [manTutar, setManTutar] = useState("");
   const [manKategori, setManKategori] = useState(HARCAMA_KATEGORILERI[HARCAMA_KATEGORILERI.length - 1].id);
+  const [acikGrup, setAcikGrup] = useState(null);
+  const [seciliKategori, setSeciliKategori] = useState(null);
+  const [siralama, setSiralama] = useState("tutar-azalan");
+  const [hafizaMesaji, setHafizaMesaji] = useState(null);
+  const [hafizaAcik, setHafizaAcik] = useState(false);
+
+  const hafizaGirisleri = isyeriHafiza ? Object.entries(isyeriHafiza) : [];
+
+  const kategoriSecVeHafizala = (aciklama, yeniKategori) => {
+    onKategoriDegistir(aciklama, yeniKategori);
+    if (onHafizaEkle) {
+      onHafizaEkle(aciklama, yeniKategori);
+      const etiket = (HARCAMA_KATEGORILERI.find((k) => k.id === yeniKategori) || {}).label || yeniKategori;
+      setHafizaMesaji(`🧠 "${aciklama.length > 24 ? aciklama.slice(0, 24) + "…" : aciklama}" artık her zaman ${etiket} olarak sınıflanacak`);
+      clearTimeout(hafizaGeriSayim);
+      hafizaGeriSayim = setTimeout(() => setHafizaMesaji(null), 4000);
+    }
+  };
+  let hafizaGeriSayim = null;
 
   const duzenlemeyeBasla = (islem) => { setDuzenlenenId(islem.id); setDuzAciklama(islem.aciklama); setDuzTutar(String(islem.tutar)); };
   const duzenlemeyiKaydet = () => {
@@ -899,16 +1259,18 @@ function HarcamaRaporu({ islemler, onKategoriDegistir, onIslemGuncelle, onIslemS
 
   if (!islemler || islemler.length === 0) {
     return (
-      <div className="rounded-xl bg-[#F1ECE1] p-3">
-        <p className="text-[11px] text-[#8A8272] leading-relaxed">Bu kart için henüz harcama raporu yok. Ekstreyi PDF olarak yükleyip düzenlersen işlemler otomatik olarak buraya kategorilere ayrılarak eklenir.</p>
+      <div className="rounded-xl bg-white p-4 text-center ince-cerceve">
+        <p className="text-xl mb-1">📊</p>
+        <p className="text-[11px] text-[#8A8272] leading-relaxed">Bu kart için henüz harcama raporu yok. Ekstreyi PDF olarak yükleyip içe aktarırsan işlemler otomatik olarak kategorilere ayrılır.</p>
       </div>
     );
   }
 
   const toplam = islemler.reduce((s, k) => s + k.tutar, 0);
-  const kategoriToplamlari = HARCAMA_KATEGORILERI.map((k) => ({
-    ...k, toplam: islemler.filter((x) => x.kategori === k.id).reduce((s, x) => s + x.tutar, 0),
-  })).filter((k) => k.toplam > 0);
+  const kategoriSirali = HARCAMA_KATEGORILERI
+    .map((k) => ({ ...k, toplam: islemler.filter((x) => x.kategori === k.id).reduce((s, x) => s + x.tutar, 0) }))
+    .filter((k) => k.toplam > 0)
+    .sort((a, b) => b.toplam - a.toplam);
 
   const gruplarMap = {};
   for (const islem of islemler) {
@@ -923,66 +1285,329 @@ function HarcamaRaporu({ islemler, onKategoriDegistir, onIslemGuncelle, onIslemS
     }))
     .sort((a, b) => b.toplam - a.toplam);
 
+  const tarihliIslemler = islemler.filter((i) => i.tarih);
+  const tarihler = tarihliIslemler.map((i) => i.tarih).sort((a, b) => {
+    const [ga, aa, ya] = a.split("/"); const [gb, ab, yb] = b.split("/");
+    return (ya + aa + ga) - (yb + ab + gb);
+  });
+  const aralik = tarihler.length > 1 ? `${tarihler[0].slice(0, 5)} – ${tarihler[tarihler.length - 1].slice(0, 5)}` : null;
+  const enBuyuk = gruplar[0];
+
+  // ---- Gün gün harcama verisi ----
+  const gunMap = {};
+  for (const i of tarihliIslemler) {
+    const [g, a, y] = i.tarih.split("/");
+    const anahtar = `${y}-${a.padStart(2, "0")}-${g.padStart(2, "0")}`;
+    if (!gunMap[anahtar]) gunMap[anahtar] = { anahtar, gun: g, ay: Number(a), toplam: 0, kategoriler: {} };
+    gunMap[anahtar].toplam += i.tutar;
+    gunMap[anahtar].kategoriler[i.kategori] = (gunMap[anahtar].kategoriler[i.kategori] || 0) + i.tutar;
+  }
+  const gunler = Object.values(gunMap).sort((a, b) => a.anahtar.localeCompare(b.anahtar));
+  const gunSayisi = gunler.length;
+  const enYoğunGun = gunSayisi ? gunler.reduce((m, g) => (g.toplam > m.toplam ? g : m), gunler[0]) : null;
+  const gunlukOrtalama = gunSayisi ? toplam / gunSayisi : 0;
+  const haftalikOrtalama = gunSayisi ? (toplam / gunSayisi) * 7 : 0;
+  const islemOrtalamasi = toplam / islemler.length;
+
+  // ---- Donut segmentleri ----
+  const donutR = 44, donutC = 2 * Math.PI * donutR;
+  let donutAcc = 0;
+  const donutParcalar = kategoriSirali.map((k) => {
+    const oran = k.toplam / toplam;
+    const parca = { ...k, dash: oran * donutC, start: donutAcc * donutC, oran };
+    donutAcc += oran;
+    return parca;
+  });
+
+  // ---- En büyük 3 tekil işlem ----
+  const ilkUc = [...islemler].sort((a, b) => b.tutar - a.tutar).slice(0, 3);
+
+  // ---- Filtre ve sıralama ----
+  const tarihAnahtari = (t) => (t ? t.split("/").reverse().join("") : "");
+  const grubaTarih = (grup) => Math.max(...grup.kalemler.map((k) => Number(tarihAnahtari(k.tarih) || 0)));
+  const siralamaKarsilastir = {
+    "tutar-azalan": (a, b) => b.toplam - a.toplam,
+    "tutar-artan": (a, b) => a.toplam - b.toplam,
+    "tarih-azalan": (a, b) => grubaTarih(b) - grubaTarih(a),
+    "tarih-artan": (a, b) => grubaTarih(a) - grubaTarih(b),
+  }[siralama];
+  const listelenecekGruplar = (() => {
+    const liste = seciliKategori ? gruplar.filter((g) => g.kategori === seciliKategori) : gruplar;
+    return [...liste].sort(siralamaKarsilastir);
+  })();
+  const kalemleriSirala = (kalemler) => [...kalemler].sort((a, b) =>
+    siralama.startsWith("tarih")
+      ? (siralama.endsWith("azalan") ? Number(tarihAnahtari(b.tarih) || 0) - Number(tarihAnahtari(a.tarih) || 0) : Number(tarihAnahtari(a.tarih) || 0) - Number(tarihAnahtari(b.tarih) || 0))
+      : (siralama.endsWith("azalan") ? b.tutar - a.tutar : a.tutar - b.tutar)
+  );
+  const filtreKat = seciliKategori ? HARCAMA_KATEGORILERI.find((k) => k.id === seciliKategori) : null;
+  const filtreIslemler = seciliKategori ? islemler.filter((i) => i.kategori === seciliKategori) : [];
+  const filtreToplam = filtreIslemler.reduce((s, i) => s + i.tutar, 0);
+
+  const gunlukMax = Math.max(...gunler.map((g) => g.toplam), 1);
+  const grafikW = 330, grafikH = 84, grafikTaban = 74, grafikUst = 6;
+  const cubukAlani = grafikW - 8;
+  const cubukGenislik = gunSayisi ? Math.max(3, cubukAlani / gunSayisi - 2.5) : 0;
+  const ortalamaY = grafikTaban - (gunlukOrtalama / gunlukMax) * (grafikTaban - grafikUst);
+  const ayKisaltma = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+  const donutSecili = seciliKategori ? donutParcalar.find((k) => k.id === seciliKategori) : null;
+
   return (
-    <div className="rounded-xl bg-[#F1ECE1] p-3">
-      <button onClick={() => setAcik((a) => !a)} className="w-full flex items-center justify-between">
-        <span className="text-xs font-semibold text-[#1B2430]">📊 Harcama Raporu · {islemler.length} işlem</span>
-        <span className="text-[#6B7280]">{acik ? "▲" : "▼"}</span>
+    <div className="rounded-xl bg-white p-3 ince-cerceve">
+      <button onClick={() => setAcik((a) => !a)} className="w-full flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span>📊</span>
+          <div className="text-left min-w-0">
+            <p className="text-xs font-semibold text-[#1B2430]">Harcama Raporu</p>
+            <p className="text-[10px] text-[#8A8272]">{islemler.length} işlem{aralik ? ` · ${aralik}` : ""}</p>
+          </div>
+        </div>
+        <div className="text-right flex-shrink-0">
+          <p className="font-mono text-sm font-semibold text-[#1B2430] tabular-nums">{tl(toplam)}</p>
+          <p className="text-[10px] text-[#6B7280]">{acik ? "kapat ▲" : "aç ▼"}</p>
+        </div>
       </button>
 
-      <div className="flex h-2 rounded-full overflow-hidden mt-2 mb-2">
-        {kategoriToplamlari.map((k) => <div key={k.id} style={{ width: `${(k.toplam / toplam) * 100}%`, backgroundColor: k.renk }} />)}
-      </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-1">
-        {kategoriToplamlari.map((k) => (
-          <span key={k.id} className="text-[11px] text-[#6B7280] flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: k.renk }} />
-            {k.label}: {tl(k.toplam)}
-          </span>
-        ))}
-      </div>
+      {kategoriSirali.length > 0 && (
+        <div className="flex h-1.5 rounded-full overflow-hidden mt-2.5 mb-1">
+          {kategoriSirali.map((k) => <div key={k.id} style={{ width: `${(k.toplam / toplam) * 100}%`, backgroundColor: k.renk }} />)}
+        </div>
+      )}
 
       {acik && (
-        <div className="mt-3 space-y-2 max-h-72 overflow-y-auto">
-          {gruplar.map((grup) => {
-            const kat = HARCAMA_KATEGORILERI.find((k) => k.id === grup.kategori) || HARCAMA_KATEGORILERI[HARCAMA_KATEGORILERI.length - 1];
-            return (
-              <div key={grup.aciklama} className="bg-white/60 rounded-lg p-2.5">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: kat.renk }} />
-                    <span className="text-[11px] font-medium text-[#1B2430]">{grup.aciklama}</span>
-                    {grup.kalemler.length > 1 && <span className="text-[10px] text-[#8A8272]">×{grup.kalemler.length}</span>}
-                  </div>
-                  <span className="font-mono text-[11px] text-[#4A4438]">{tl(grup.toplam)}</span>
+        <div className="mt-2 anim-gir">
+
+          {/* --- Hafıza bildirimi --- */}
+          {hafizaMesaji && (
+            <p className="text-[10px] font-medium rounded-lg px-2.5 py-1.5 mb-2.5 bg-[#2F6E5C]/15 text-[#2F6E5C]">{hafizaMesaji}</p>
+          )}
+          {hafizaGirisleri.length > 0 && (
+            <div className="mb-3">
+              <button onClick={() => setHafizaAcik((h) => !h)} className="w-full flex items-center justify-between text-left">
+                <span className="text-[10px] text-[#8A8272]">🧠 Hatırlanan sınıflandırmalar · {hafizaGirisleri.length} işyeri</span>
+                <span className="text-[10px] text-[#8A8272]">{hafizaAcik ? "▲" : "▼"}</span>
+              </button>
+              {hafizaAcik && (
+                <div className="mt-1 space-y-0.5 max-h-36 overflow-y-auto">
+                  {hafizaGirisleri.map(([isim, katId]) => {
+                    const kat = HARCAMA_KATEGORILERI.find((k) => k.id === katId) || HARCAMA_KATEGORILERI[HARCAMA_KATEGORILERI.length - 1];
+                    return (
+                      <div key={isim} className="flex items-center justify-between gap-2 rounded-md px-2 py-1 istatistik-kutu">
+                        <span className="flex items-center gap-1.5 min-w-0">
+                          <span className="w-2 h-2 rounded-full inline-block flex-shrink-0" style={{ backgroundColor: kat.renk }} />
+                          <span className="text-[10px] text-[#4A4438] truncate">{isim.toLowerCase()}</span>
+                        </span>
+                        <span className="flex items-center gap-1.5 flex-shrink-0">
+                          <span className="text-[10px] text-[#8A8272]">{kat.label}</span>
+                          {onHafizaSil && <button onClick={() => onHafizaSil(isim)} className="text-[#B24C34]/60 hover:text-[#B24C34]" title="Hafızadan çıkar">✕</button>}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-                <div className="space-y-1 mb-1.5">
-                  {grup.kalemler.map((k) => duzenlenenId === k.id ? (
-                    <div key={k.id} className="flex items-center gap-1.5 bg-[#C9A227]/10 rounded-md p-1.5">
-                      <input value={duzAciklama} onChange={(e) => setDuzAciklama(e.target.value)} placeholder="Açıklama"
-                        className="flex-1 min-w-0 text-[10px] rounded border border-[#D8D0BE] bg-white px-1.5 py-1" />
-                      <input value={duzTutar} onChange={(e) => setDuzTutar(e.target.value)} inputMode="decimal" placeholder="₺"
-                        className="w-16 text-[10px] rounded border border-[#D8D0BE] bg-white px-1.5 py-1" />
-                      <button onClick={duzenlemeyiKaydet} className="text-[#2F6E5C]">✓</button>
-                      <button onClick={() => setDuzenlenenId(null)} className="text-[#6B7280]">✕</button>
-                    </div>
-                  ) : (
-                    <div key={k.id} className="flex items-center justify-between text-[10px] text-[#8A8272]">
-                      <span>{k.tarih ? `${k.tarih} · ` : ""}{tl(k.tutar)}{k.taksit ? ` · ${k.taksit.no}/${k.taksit.sayisi} taksit` : ""}</span>
-                      <span className="flex items-center gap-1.5">
-                        <button onClick={() => duzenlemeyeBasla(k)} className="text-[#6B7280] hover:text-[#1B2430]">✏️</button>
-                        <button onClick={() => onIslemSil(k.id)} className="text-[#B24C34]/60 hover:text-[#B24C34]">🗑</button>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <select value={grup.kategori} onChange={(e) => onKategoriDegistir(grup.aciklama, e.target.value)}
-                  className="w-full text-[11px] rounded-md border border-[#D8D0BE] bg-white px-2 py-1 text-[#1B2430]">
-                  {HARCAMA_KATEGORILERI.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
-                </select>
+              )}
+            </div>
+          )}
+
+          {/* --- Özet istatistikler --- */}
+          <div className="grid grid-cols-2 gap-2 mb-3">
+            <div className="rounded-lg p-2 istatistik-kutu">
+              <p className="text-[10px] text-[#8A8272]">📅 Günlük ortalama</p>
+              <p className="font-mono text-[13px] font-semibold text-[#1B2430] tabular-nums">{tl(gunlukOrtalama)}</p>
+            </div>
+            <div className="rounded-lg p-2 istatistik-kutu">
+              <p className="text-[10px] text-[#8A8272]">📆 Haftalık ortalama</p>
+              <p className="font-mono text-[13px] font-semibold text-[#1B2430] tabular-nums">{tl(haftalikOrtalama)}</p>
+            </div>
+            <div className="rounded-lg p-2 istatistik-kutu">
+              <p className="text-[10px] text-[#8A8272]">🧾 İşlem başına</p>
+              <p className="font-mono text-[13px] font-semibold text-[#1B2430] tabular-nums">{tl(islemOrtalamasi)}</p>
+            </div>
+            <div className="rounded-lg p-2 istatistik-kutu min-w-0">
+              <p className="text-[10px] text-[#8A8272]">🔥 En yoğun gün</p>
+              <p className="font-mono text-[13px] font-semibold text-[#1B2430] tabular-nums truncate">{enYoğunGun ? `${enYoğunGun.gun} ${ayKisaltma[enYoğunGun.ay - 1]} · ${tl(enYoğunGun.toplam)}` : "—"}</p>
+            </div>
+          </div>
+
+          {/* --- Donut grafik + kategoriler --- */}
+          <p className="text-[10px] uppercase tracking-wider text-[#8A8272] mb-1.5">Kategori dağılımı · kategoriye dokun, harcamaları listele</p>
+          <div className="flex items-center gap-3 mb-3">
+            <svg width="112" height="112" viewBox="0 0 112 112" className="flex-shrink-0">
+              <g transform="rotate(-90 56 56)">
+                {donutParcalar.map((p) => {
+                  const secili = seciliKategori === p.id;
+                  const soluk = seciliKategori && !secili;
+                  return (
+                    <circle key={p.id} cx="56" cy="56" r={donutR}
+                      fill="none" stroke={p.renk}
+                      strokeWidth={secili ? 15 : 10}
+                      opacity={soluk ? 0.25 : 1}
+                      strokeDasharray={`${Math.max(0, p.dash - 1.5)} ${donutC - Math.max(0, p.dash - 1.5)}`}
+                      strokeDashoffset={-p.start}
+                      className="cursor-pointer"
+                      onClick={() => setSeciliKategori(secili ? null : p.id)} />
+                  );
+                })}
+              </g>
+              <text x="56" y="52" textAnchor="middle" className="grafik-az" fontSize="9">
+                {donutSecili ? donutSecili.label : "TOPLAM"}
+              </text>
+              <text x="56" y="66" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1B2430" className="tabular-nums" style={{ fontFamily: "ui-monospace, monospace" }}>
+                {donutSecili ? tl(donutSecili.toplam) : tl(toplam)}
+              </text>
+              {donutSecili && (
+                <text x="56" y="79" textAnchor="middle" className="grafik-az" fontSize="9">
+                  %{Math.round(donutSecili.oran * 100)} pay
+                </text>
+              )}
+            </svg>
+
+            <div className="flex-1 min-w-0 space-y-1">
+              {kategoriSirali.slice(0, 6).map((k) => (
+                <button key={k.id} onClick={() => setSeciliKategori(seciliKategori === k.id ? null : k.id)}
+                  className={"w-full flex items-center gap-1.5 text-left rounded-md px-1 py-0.5 " + (seciliKategori === k.id ? "istatistik-kutu" : "")}>
+                  <span className="w-2 h-2 rounded-full inline-block flex-shrink-0" style={{ backgroundColor: k.renk }} />
+                  <span className="text-[10px] font-medium text-[#4A4438] truncate flex-1">{k.label}</span>
+                  <span className="font-mono text-[10px] text-[#8A8272] tabular-nums">%{Math.round((k.toplam / toplam) * 100)}</span>
+                </button>
+              ))}
+              {kategoriSirali.length > 6 && <p className="text-[10px] text-[#8A8272] pl-3.5">+{kategoriSirali.length - 6} kategori daha ↓</p>}
+            </div>
+          </div>
+
+          {/* --- Gün gün harcama grafiği --- */}
+          {gunSayisi > 0 && (
+            <div className="mb-4">
+              <p className="text-[10px] uppercase tracking-wider text-[#8A8272] mb-1.5">Gün gün harcama · çubuğuna dokun</p>
+              <svg width="100%" viewBox={`0 0 ${grafikW} ${grafikH + 14}`} className="block">
+                {gunler.map((g, idx) => {
+                  const x = 4 + idx * (cubukAlani / gunSayisi);
+                  let yUst = grafikTaban;
+                  const olcek = (grafikTaban - grafikUst) / gunlukMax;
+                  const siraliKat = kategoriSirali.filter((k) => g.kategoriler[k.id]);
+                  return (
+                    <g key={g.anahtar} onClick={() => setAcikGrup(null)}>
+                      <title>{`${g.gun} ${ayKisaltma[g.ay - 1]}: ${tl(g.toplam)}`}</title>
+                      {siraliKat.map((k) => {
+                        const h = g.kategoriler[k.id] * olcek;
+                        const rect = <rect key={k.id} x={x} y={yUst - h} width={cubukGenislik} height={Math.max(1, h)} rx={1.5} fill={k.renk} />;
+                        yUst -= h;
+                        return rect;
+                      })}
+                      {(idx === 0 || idx === gunSayisi - 1 || (g.gun === "01")) && (
+                        <text x={x + cubukGenislik / 2} y={grafikH + 8} textAnchor="middle" fontSize="8" className="grafik-az">
+                          {g.gun} {ayKisaltma[g.ay - 1]}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+                <line x1="4" y1={ortalamaY} x2={grafikW - 4} y2={ortalamaY} className="grafik-cizgi" strokeWidth="1" />
+                <text x={grafikW - 4} y={ortalamaY - 2} textAnchor="end" fontSize="7.5" className="grafik-az">ort. {tl(gunlukOrtalama)}</text>
+              </svg>
+            </div>
+          )}
+
+          {/* --- En büyük 3 işlem --- */}
+          <p className="text-[10px] uppercase tracking-wider text-[#8A8272] mb-1.5">En büyük 3 harcama</p>
+          <div className="space-y-1 mb-4">
+            {ilkUc.map((k, sira) => (
+              <div key={k.id} className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 istatistik-kutu">
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <span>{["🥇", "🥈", "🥉"][sira]}</span>
+                  <span className="text-[11px] font-medium text-[#1B2430] truncate">{k.aciklama.length > 30 ? k.aciklama.slice(0, 30) + "…" : k.aciklama}</span>
+                </span>
+                <span className="font-mono text-[11px] text-[#4A4438] tabular-nums whitespace-nowrap flex-shrink-0">
+                  {k.tarih ? `${k.tarih.slice(0, 5)} · ` : ""}{tl(k.tutar)}
+                </span>
               </div>
-            );
-          })}
+            ))}
+          </div>
+
+          {/* --- İşyerlerine göre --- */}
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <p className="text-[10px] uppercase tracking-wider text-[#8A8272] min-w-0 truncate">
+              {filtreKat ? `İşyerlerine göre · ${filtreKat.label}` : "İşyerlerine göre · satıra tıkla, sınıflandırmalar hafızaya alınır"}
+            </p>
+            <div className="flex gap-1 flex-shrink-0">
+              <button onClick={() => setSiralama((s) => (s.startsWith("tutar") ? (s === "tutar-azalan" ? "tutar-artan" : "tutar-azalan") : "tutar-azalan"))}
+                title="Tutara göre sırala"
+                className={"rounded-full px-2 py-0.5 text-[10px] border " + (siralama.startsWith("tutar") ? "border-[#C9A227] text-[#1B2430] font-semibold istatistik-kutu" : "ince-cerceve text-[#8A8272]")}>
+                💰 Tutar {siralama.startsWith("tutar") ? (siralama.endsWith("azalan") ? "↓" : "↑") : ""}
+              </button>
+              <button onClick={() => setSiralama((s) => (s.startsWith("tarih") ? (s === "tarih-azalan" ? "tarih-artan" : "tarih-azalan") : "tarih-azalan"))}
+                title="Tarihe göre sırala"
+                className={"rounded-full px-2 py-0.5 text-[10px] border " + (siralama.startsWith("tarih") ? "border-[#C9A227] text-[#1B2430] font-semibold istatistik-kutu" : "ince-cerceve text-[#8A8272]")}>
+                🕐 Tarih {siralama.startsWith("tarih") ? (siralama.endsWith("azalan") ? "↓" : "↑") : ""}
+              </button>
+            </div>
+          </div>
+
+          {filtreKat && (
+            <div className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 mb-1.5" style={{ backgroundColor: filtreKat.renk + "22" }}>
+              <span className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2 h-2 rounded-full inline-block flex-shrink-0" style={{ backgroundColor: filtreKat.renk }} />
+                <span className="text-[11px] font-semibold text-[#1B2430] truncate">{filtreKat.label} harcamaları</span>
+              </span>
+              <span className="flex items-center gap-2 flex-shrink-0">
+                <span className="font-mono text-[11px] text-[#4A4438] tabular-nums">{tl(filtreToplam)} · {filtreIslemler.length} işlem</span>
+                <button onClick={() => setSeciliKategori(null)} className="text-[#8A8272] hover:text-[#1B2430]" title="Filtreyi temizle">✕</button>
+              </span>
+            </div>
+          )}
+
+          <div className="space-y-1.5 max-h-80 overflow-y-auto">
+            {listelenecekGruplar.length === 0 && (
+              <p className="text-[11px] text-[#8A8272] px-1 py-3 text-center">Bu kategoride harcama yok.</p>
+            )}
+            {listelenecekGruplar.map((grup) => {
+              const kat = HARCAMA_KATEGORILERI.find((k) => k.id === grup.kategori) || HARCAMA_KATEGORILERI[HARCAMA_KATEGORILERI.length - 1];
+              const grupAcik = acikGrup === grup.aciklama;
+              return (
+                <div key={grup.aciklama} className={"rounded-lg px-2.5 py-2 ince-cerceve " + (grupAcik ? "grup-satir-acik" : "grup-satir")}>
+                  <button onClick={() => setAcikGrup(grupAcik ? null : grup.aciklama)} className="w-full flex items-center justify-between gap-2 text-left">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="w-2 h-2 rounded-full inline-block flex-shrink-0" style={{ backgroundColor: kat.renk }} />
+                      <span className="text-[11px] font-medium text-[#1B2430] truncate">{grup.aciklama}</span>
+                      {grup.kalemler.length > 1 && <span className="text-[10px] text-[#8A8272] flex-shrink-0">×{grup.kalemler.length}</span>}
+                    </div>
+                    <span className="font-mono text-[11px] text-[#4A4438] tabular-nums whitespace-nowrap flex-shrink-0">
+                      {tl(grup.toplam)} <span className="text-[#8A8272]">{grupAcik ? "▲" : "▼"}</span>
+                    </span>
+                  </button>
+
+                  {grupAcik && (
+                    <div className="mt-1.5 pt-1.5 space-y-1 ince-cizgi">
+                      {kalemleriSirala(grup.kalemler).map((k) => duzenlenenId === k.id ? (
+                        <div key={k.id} className="flex items-center gap-1.5 bg-[#C9A227]/10 rounded-md p-1.5">
+                          <input value={duzAciklama} onChange={(e) => setDuzAciklama(e.target.value)} placeholder="Açıklama"
+                            className="flex-1 min-w-0 text-[10px] rounded border border-[#D8D0BE] bg-white px-1.5 py-1" />
+                          <input value={duzTutar} onChange={(e) => setDuzTutar(e.target.value)} inputMode="decimal" placeholder="₺"
+                            className="w-16 text-[10px] rounded border border-[#D8D0BE] bg-white px-1.5 py-1" />
+                          <button onClick={duzenlemeyiKaydet} className="text-[#2F6E5C]">✓</button>
+                          <button onClick={() => setDuzenlenenId(null)} className="text-[#6B7280]">✕</button>
+                        </div>
+                      ) : (
+                        <div key={k.id} className="flex items-center justify-between text-[10px] text-[#8A8272]">
+                          <span className="min-w-0 truncate">{k.tarih ? `${k.tarih} · ` : ""}{tl(k.tutar)}{k.taksit ? ` · ${k.taksit.no}/${k.taksit.sayisi} taksit` : ""}</span>
+                          <span className="flex items-center gap-1.5 flex-shrink-0">
+                            <button onClick={() => duzenlemeyeBasla(k)} className="text-[#6B7280] hover:text-[#1B2430]">✏️</button>
+                            <button onClick={() => onIslemSil(k.id)} className="text-[#B24C34]/60 hover:text-[#B24C34]">🗑</button>
+                          </span>
+                        </div>
+                      ))}
+                      <select value={grup.kategori} onChange={(e) => kategoriSecVeHafizala(grup.aciklama, e.target.value)}
+                        className="w-full text-[10px] rounded-md border border-[#D8D0BE] bg-white px-2 py-1 text-[#1B2430]">
+                        {HARCAMA_KATEGORILERI.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
+                      </select>
+                      <p className="text-[9px] text-[#8A8272]">🧠 Bu seçim hafızaya alındı — gelecek ekstrelerde bu işyeri otomatik sınıflanır</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
 
           {manuelAcik ? (
             <div className="bg-white/60 rounded-lg p-2.5 space-y-1.5">
@@ -1010,7 +1635,184 @@ function HarcamaRaporu({ islemler, onKategoriDegistir, onIslemGuncelle, onIslemS
   );
 }
 
-function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil }) {
+function EkstreIceriAktar({ kartlar, onEkle, onGuncelle, isyeriHafiza }) {
+  const [yukleniyor, setYukleniyor] = useState(false);
+  const [suruklendi, setSuruklendi] = useState(false);
+  const [hata, setHata] = useState("");
+  const [cikti, setCikti] = useState(null);
+  const [haricIds, setHaricIds] = useState([]);
+  const [manuelBanka, setManuelBanka] = useState("");
+  const [hedefKartId, setHedefKartId] = useState("yeni");
+  const [birlestir, setBirlestir] = useState(false);
+  const [basarili, setBasarili] = useState("");
+  const [listAcik, setListAcik] = useState(false);
+
+  const dosyaIsle = async (dosya) => {
+    setHata(""); setBasarili(""); setCikti(null); setHaricIds([]); setManuelBanka(""); setListAcik(false); setYukleniyor(true);
+    try {
+      const metin = await pdfMetniCikar(dosya);
+      const v = ekstreVerisiCikar(metin);
+      const bulunan = [v.banka, v.bakiye, v.islemler && v.islemler.length].filter(Boolean).length;
+      if (bulunan === 0) {
+        setHata("Ekstrede tanınabilir bir bilgi bulunamadı — formdan elle ekleyebilirsin.");
+      } else {
+        setCikti(v);
+        const eslesen = kartlar.find((k) => k.banka === v.banka);
+        setHedefKartId(eslesen ? eslesen.id : "yeni");
+      }
+    } catch (err) {
+      setHata("Ekstre okunamadı.");
+    } finally {
+      setYukleniyor(false);
+    }
+  };
+
+  const vazgec = () => { setCikti(null); setHata(""); setBasarili(""); setHaricIds([]); };
+
+  const iceAktar = () => {
+    if (!cikti) return;
+    // Hafızadaki işyeri sınıflandırmaları içe aktarıma uygulanır
+    const islemler = (cikti.islemler || []).filter((i) => !haricIds.includes(i.id))
+      .map((i) => ({ ...i, kategori: (isyeriHafiza && isyeriHafiza[isyeriAnahtari(i.aciklama)]) || i.kategori }));
+    const nihaiBanka = cikti.banka || manuelBanka.trim();
+    if (hedefKartId === "yeni") {
+      if (!nihaiBanka || !cikti.bakiye) {
+        setHata("Yeni kart için banka ve bakiye bilgisi gerekli — eksik olanı yukarıdaki alana yazabilir ya da formdan elle ekleyebilirsin.");
+        return;
+      }
+      const yeni = {
+        id: uid(), banka: nihaiBanka, bakiye: cikti.bakiye,
+        faiz: cikti.faizYuzdesi || 3.99, asgariYuzde: cikti.asgariOdemeYuzdesi || 20, vergiYuzde: cikti.vergiYuzdesi || 15,
+        gun: cikti.sonOdemeGunu || null, islemler,
+      };
+      onEkle(yeni);
+      setBasarili(`✅ ${yeni.banka} kartı eklendi${islemler.length ? ` · ${islemler.length} işlem içe aktarıldı` : ""}.`);
+    } else {
+      const kart = kartlar.find((k) => k.id === hedefKartId);
+      if (!kart) return;
+      let yeniIslemler, eklenenSayi;
+      if (birlestir) {
+        const mevcut = new Set((kart.islemler || []).map((i) => `${i.tarih}|${i.aciklama}|${i.tutar}`));
+        const yeniler = islemler.filter((i) => !mevcut.has(`${i.tarih}|${i.aciklama}|${i.tutar}`));
+        yeniIslemler = [...(kart.islemler || []), ...yeniler];
+        eklenenSayi = yeniler.length;
+      } else {
+        yeniIslemler = islemler;
+        eklenenSayi = islemler.length;
+      }
+      onGuncelle({
+        ...kart,
+        bakiye: cikti.bakiye || kart.bakiye,
+        faiz: cikti.faizYuzdesi || kart.faiz,
+        asgariYuzde: cikti.asgariOdemeYuzdesi || kart.asgariYuzde,
+        vergiYuzde: cikti.vergiYuzdesi || kart.vergiYuzde,
+        gun: cikti.sonOdemeGunu || kart.gun,
+        islemler: yeniIslemler,
+      });
+      setBasarili(`✅ ${kart.banka} güncellendi · ${birlestir ? `${eklenenSayi} yeni işlem eklendi (aynılar atlandı)` : `${eklenenSayi} işlem yazıldı`}.`);
+    }
+    setCikti(null);
+  };
+
+  const tumIslemler = cikti ? (cikti.islemler || []) : [];
+  const seciliIslemler = tumIslemler.filter((i) => !haricIds.includes(i.id));
+  const seciliToplam = seciliIslemler.reduce((s, i) => s + i.tutar, 0);
+
+  return (
+    <div className="rounded-2xl bg-[#F1ECE1] p-5 shadow-sm">
+      <div className="flex items-center gap-2 mb-2"><span>📥</span><h3 className="font-semibold text-[#1B2430] tracking-tight">Ekstre İçe Aktar</h3></div>
+      <p className="text-[11px] text-[#8A8272] mb-3 leading-relaxed">Ekstre PDF'ini yükle veya buraya sürükle — banka, bakiye, oranlar ve işlemler otomatik okunur. İşlemleri gözden geçirip istemediklerini çıkararak mevcut kartına ekleyebilir veya yeni kart olarak kaydedebilirsin.</p>
+
+      <label
+        onDragOver={(e) => { e.preventDefault(); setSuruklendi(true); }}
+        onDragLeave={() => setSuruklendi(false)}
+        onDrop={(e) => { e.preventDefault(); setSuruklendi(false); const dosya = e.dataTransfer.files && e.dataTransfer.files[0]; if (dosya) dosyaIsle(dosya); }}
+        className={`flex items-center justify-center gap-2 rounded-xl border-2 p-3 text-sm font-medium cursor-pointer ${yukleniyor ? "text-[#C9A227]" : suruklendi ? "text-[#C9A227] bg-[#C9A227]/10" : "text-[#6B7280]"}`}
+        style={{ borderStyle: "dashed", borderColor: yukleniyor || suruklendi ? "#C9A227" : "#D8D0BE" }}
+      >
+        <input type="file" accept="application/pdf" className="hidden" onChange={(e) => { const dosya = e.target.files[0]; e.target.value = ""; if (dosya) dosyaIsle(dosya); }} disabled={yukleniyor} />
+        {yukleniyor ? <>📄 Ekstre okunuyor...</> : suruklendi ? <>⬇️ Bırak, okuyayım</> : <>⬆️ Ekstre PDF'i seç veya sürükleyip bırak</>}
+      </label>
+
+      {hata && <p className="text-[11px] text-[#B24C34] mt-2">{hata}</p>}
+      {basarili && <p className="text-[11px] text-[#2F6E5C] font-medium mt-2">{basarili}</p>}
+
+      {cikti && (
+        <div className="mt-3 space-y-3">
+          <div className="rounded-xl bg-[#1B2430] p-4">
+            <p className="text-[11px] uppercase tracking-wider text-[#8A93A3] mb-2">Ekstrede Okunanlar</p>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-[#F1ECE1]">
+              <span>Banka: {cikti.banka || <em className="text-[#8A93A3]">bulunamadı</em>}</span>
+              <span>Bakiye: {cikti.bakiye ? tl(cikti.bakiye) : <em className="text-[#8A93A3]">bulunamadı</em>}</span>
+              <span>Aylık faiz: {cikti.faizYuzdesi ? `%${cikti.faizYuzdesi}` : <em className="text-[#8A93A3]">bulunamadı</em>}</span>
+              <span>Asgari oran: {cikti.asgariOdemeYuzdesi ? `%${cikti.asgariOdemeYuzdesi}` : <em className="text-[#8A93A3]">bulunamadı</em>}</span>
+              <span>KKDF+BSMV: {cikti.vergiYuzdesi ? `%${cikti.vergiYuzdesi}` : <em className="text-[#8A93A3]">bulunamadı</em>}</span>
+              <span>Son ödeme: {cikti.sonOdemeGunu ? `${cikti.sonOdemeGunu}. gün` : <em className="text-[#8A93A3]">bulunamadı</em>}</span>
+              <span>İşlem: {tumIslemler.length} adet</span>
+            </div>
+          </div>
+
+          {!cikti.banka && (
+            <input value={manuelBanka} onChange={(e) => setManuelBanka(e.target.value)} placeholder="Banka adı otomatik okunamadı — elle yaz (yeni kart için gerekli)"
+              className="w-full text-xs rounded-lg border border-[#D8D0BE] bg-white px-3 py-2" />
+          )}
+
+          {tumIslemler.length > 0 && (
+            <div className="rounded-xl bg-white p-3">
+              <button onClick={() => setListAcik((a) => !a)} className="w-full flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#1B2430]">
+                  🧾 {seciliIslemler.length}/{tumIslemler.length} işlem seçili · toplam {tl(seciliToplam)}
+                </span>
+                <span className="text-[#6B7280]">{listAcik ? "▲" : "▼"}</span>
+              </button>
+              {listAcik && (
+                <div className="mt-2 space-y-0.5 max-h-64 overflow-y-auto">
+                  {tumIslemler.map((i) => {
+                    const secili = !haricIds.includes(i.id);
+                    const kat = HARCAMA_KATEGORILERI.find((k) => k.id === i.kategori) || HARCAMA_KATEGORILERI[HARCAMA_KATEGORILERI.length - 1];
+                    return (
+                      <label key={i.id} className="flex items-center gap-2 py-1 cursor-pointer">
+                        <input type="checkbox" checked={secili}
+                          onChange={(e) => setHaricIds((h) => e.target.checked ? h.filter((x) => x !== i.id) : [...h, i.id])} />
+                        <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: kat.renk }} />
+                        <span className={`flex-1 min-w-0 truncate text-[11px] ${secili ? "text-[#1B2430]" : "text-[#B8B2A4] line-through"}`}>{i.aciklama}</span>
+                        {i.taksit && <span className="text-[10px] text-[#8A8272] whitespace-nowrap">{i.taksit.no}/{i.taksit.sayisi} taksit</span>}
+                        <span className={`font-mono text-[11px] whitespace-nowrap ${secili ? "text-[#4A4438]" : "text-[#B8B2A4]"}`}>{tl(i.tutar)}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+              {!listAcik && haricIds.length > 0 && <p className="text-[10px] text-[#B24C34] mt-1">{haricIds.length} işlem hariç tutuldu — kontrol etmek için listeyi aç.</p>}
+            </div>
+          )}
+
+          <label className="text-xs text-[#6B7280] block">Bu ekstreyi nereye aktaralım?
+            <select value={hedefKartId} onChange={(e) => setHedefKartId(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-[#D8D0BE] bg-white px-3 py-2 text-sm text-[#1B2430]">
+              <option value="yeni">➕ Yeni kart olarak ekle</option>
+              {kartlar.map((k) => <option key={k.id} value={k.id}>{k.banka} (mevcut)</option>)}
+            </select>
+          </label>
+
+          {hedefKartId !== "yeni" && (
+            <label className="flex items-center gap-2 text-[11px] text-[#4A4438]">
+              <input type="checkbox" checked={birlestir} onChange={(e) => setBirlestir(e.target.checked)} />
+              Mevcut işlemlerin üzerine yazma, yeni olanları ekle (aynı tarih/açıklama/tutar olanları atla)
+            </label>
+          )}
+
+          <div className="flex gap-2">
+            <button onClick={vazgec} className="rounded-lg px-4 py-2 text-[#6B7280] border border-[#D8D0BE] active:scale-95 text-sm">✕ Vazgeç</button>
+            <button onClick={iceAktar} className="flex-1 rounded-lg py-2 text-white font-medium bg-[#2F6E5C] active:scale-95 text-sm">✓ İçe Aktar</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil, isyeriHafiza, onHafizaEkle, onHafizaSil }) {
   const [banka, setBanka] = useState("");
   const [bakiye, setBakiye] = useState("");
   const [faiz, setFaiz] = useState("3.99");
@@ -1083,11 +1885,23 @@ function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil }) {
     return ga - gb;
   });
 
+  const odemeKaydet = (kartId, tutar) => {
+    const kart = kartlar.find((k) => k.id === kartId);
+    if (!kart) return;
+    onGuncelle({ ...kart, bakiye: Math.max(kart.bakiye - tutar, 0) });
+  };
+
+  const toplamBorc = kartlar.reduce((s, k) => s + k.bakiye, 0);
+  const toplamAsgari = kartlar.reduce((s, k) => s + Math.max(k.bakiye * k.asgariYuzde / 100, 0), 0);
+  const enYakinGun = kartlar.map((k) => sonrakiTekrarGunSayisi(k.gun)).filter((g) => g !== null).sort((a, b) => a - b)[0] || null;
+
   const kategoriDegistir = (kartId, aciklama, yeniKategori) => {
     const kart = kartlar.find((k) => k.id === kartId);
     if (!kart) return;
     const yeniIslemler = (kart.islemler || []).map((i) => i.aciklama === aciklama ? { ...i, kategori: yeniKategori } : i);
     onGuncelle({ ...kart, islemler: yeniIslemler });
+    // Bu işyeri artık kalıcı olarak hafızada: gelecek ekstrelerde otomatik sınıflanır
+    if (onHafizaEkle) onHafizaEkle(aciklama, yeniKategori);
   };
 
   const islemGuncelle = (kartId, islemId, degisiklik) => {
@@ -1110,9 +1924,38 @@ function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil }) {
 
   return (
     <div className="space-y-3">
-      {sirali.length === 0 && <p className="text-sm text-[#8A8272] italic px-1">Henüz kredi kartı eklenmedi.</p>}
+      {kartlar.length > 0 && (
+        <div className="rounded-2xl bg-white p-4 kart-cerceve anim-gir">
+          <div className="flex items-center justify-between mb-3">
+            <p className="text-xs font-medium text-[#6B7280]">Kart özeti</p>
+            <span className="text-[11px] text-[#8A8272]">{kartlar.length} kart</span>
+          </div>
+          <div className="flex gap-4">
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] text-[#8A8272]">Toplam borç</p>
+              <p className="font-mono text-sm font-semibold text-[#1B2430] tabular-nums">{tl(toplamBorc)}</p>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] text-[#8A8272]">Bu ay asgari</p>
+              <p className="font-mono text-sm font-semibold text-[#B24C34] tabular-nums">{tl(toplamAsgari)}</p>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] text-[#8A8272]">Son ödeme</p>
+              <p className="font-mono text-sm font-semibold text-[#1B2430]">{enYakinGun === null ? "—" : enYakinGun === 0 ? "bugün" : `${enYakinGun} gün`}</p>
+            </div>
+          </div>
+        </div>
+      )}
+      <EkstreIceriAktar kartlar={kartlar} onEkle={onEkle} onGuncelle={onGuncelle} isyeriHafiza={isyeriHafiza} />
+      {sirali.length === 0 && (
+        <div className="text-center py-4">
+          <p className="text-2xl mb-1">💳</p>
+          <p className="text-xs text-[#8A8272]">Henüz kart yok — ekstre PDF'i yükleyerek saniyeler içinde ekleyebilirsin.</p>
+        </div>
+      )}
       {sirali.map((k) => (
-        <KrediKartiSatiri key={k.id} kart={k} onSil={onSil} acik={acikId === k.id} onToggle={() => setAcikId(acikId === k.id ? null : k.id)} onDuzenleBaslat={duzenlemeyeBasla} onKategoriDegistir={kategoriDegistir}
+        <KrediKartiSatiri key={k.id} kart={k} onSil={onSil} acik={acikId === k.id} onToggle={() => setAcikId(acikId === k.id ? null : k.id)} onDuzenleBaslat={duzenlemeyeBasla} onKategoriDegistir={kategoriDegistir} onOdemeKaydet={odemeKaydet}
+          isyeriHafiza={isyeriHafiza} onHafizaEkle={onHafizaEkle} onHafizaSil={onHafizaSil}
           onIslemGuncelle={(islemId, degisiklik) => islemGuncelle(k.id, islemId, degisiklik)}
           onIslemSil={(islemId) => islemSil(k.id, islemId)}
           onIslemEkle={(yeniIslem) => islemEkle(k.id, yeniIslem)} />
@@ -1130,8 +1973,8 @@ function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil }) {
 
         <div className="flex flex-wrap gap-1.5 mb-3">
           {BANKALAR.map((b) => (
-            <button key={b} onClick={() => setBanka(b)} className="text-xs px-2.5 py-1 rounded-full border"
-              style={{ borderColor: "#C9A227", color: banka === b ? "white" : "#C9A227", backgroundColor: banka === b ? "#C9A227" : "transparent" }}>
+            <button key={b} onClick={() => setBanka(b)} className="text-xs px-2.5 py-1 rounded-full border chip-banka"
+              style={{ backgroundColor: banka === b ? "#C9A227" : "transparent", color: banka === b ? "#14181F" : undefined }}>
               {b}
             </button>
           ))}
@@ -1163,7 +2006,7 @@ function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil }) {
         <p className="text-[11px] text-[#8A8272] mt-3 leading-relaxed">Oranlar bankandan bankaya değişir; güncel faiz, asgari ödeme yüzdesi ve vergi oranlarını kart ekstrenden veya bankandan teyit et.</p>
         <div className="flex gap-2 mt-3">
           {duzenlenenId && <button onClick={formuTemizle} className="rounded-lg px-4 text-[#6B7280] border border-[#D8D0BE] active:scale-95">✕</button>}
-          <button onClick={kaydet} className="flex-1 rounded-lg py-2.5 text-white font-medium bg-[#C9A227] active:scale-95 flex items-center justify-center gap-2">
+          <button onClick={kaydet} className="flex-1 rounded-lg py-2.5 text-[#14181F] font-semibold bg-[#C9A227] active:scale-95 flex items-center justify-center gap-2">
             {duzenlenenId ? "✓ Değişiklikleri Kaydet" : "＋ Kartı Ekle"}
           </button>
         </div>
@@ -1224,6 +2067,185 @@ function YedeklemeBolumu({ veriyiTopla, veriyiGeriYukle }) {
   );
 }
 
+function SifrelerBolumu({ kartSifreleri, setKartSifreleri, sifreHavuzu, setSifreHavuzu, kartlar }) {
+  const [gosterilen, setGosterilen] = useState({});
+  const [duzenlenen, setDuzenlenen] = useState({});
+  const ekliBankalar = Object.keys(kartSifreleri || {});
+  const kalanBankalar = BANKALAR.filter((b) => !ekliBankalar.includes(b));
+  const kullanilanBankalar = [...new Set((kartlar || []).map((k) => k.banka))].filter((b) => b && !ekliBankalar.includes(b));
+
+  const bankaEkle = (b) => {
+    if (!b || ekliBankalar.includes(b)) return;
+    setKartSifreleri((s) => ({ ...(s || {}), [b]: "" }));
+  };
+  const sifreDegistir = (banka, ham) => {
+    const temiz = ham.replace(/\D/g, "").slice(0, 6);
+    setKartSifreleri((s) => ({ ...s, [banka]: temiz }));
+    // Havuza ekleme yok — yazım bitince (✅) eklenir, ara yazımlar havuzu kirletmez
+  };
+  const duzenlemeyiBitir = (banka) => {
+    const mevcut = ((kartSifreleri || {})[banka] || "");
+    if (mevcut && setSifreHavuzu) setSifreHavuzu((h) => ((h || []).includes(mevcut) ? h : [...(h || []), mevcut]));
+    setDuzenlenen((d) => ({ ...d, [banka]: false }));
+    setGosterilen((g) => ({ ...g, [banka]: false }));
+  };
+  const bankaSil = (banka) => setKartSifreleri((s) => { const k = { ...s }; delete k[banka]; return k; });
+
+  const kutuSinifi = "w-16 rounded-md border border-[#D8D0BE] bg-white text-center text-sm font-mono text-[#1B2430] py-1.5 focus:outline-none focus:ring-2 focus:ring-[#C9A227]";
+
+  return (
+    <div className="rounded-2xl bg-white p-5 shadow-sm kart-cerceve">
+      <div className="flex items-center gap-2 mb-1"><span>🔐</span><h3 className="font-semibold text-[#1B2430] tracking-tight">Banka Kartı Şifreleri</h3></div>
+      <p className="text-[11px] text-[#8A8272] mb-4 leading-relaxed">Her bankanın <b>tek şifresi</b> olur. Banka adına dokununca şifre görünür; daha önce kullandığın şifreler öneri olarak çıkar — dokunduğunu seçersin. Şifreler yalnızca bu cihazda saklanır, yedek dosyana da dahildir; yedeği paylaşırken dikkat et.</p>
+
+      {ekliBankalar.length === 0 && (
+        <p className="text-[11px] text-[#8A8272] text-center py-2">Henüz banka eklemedin — aşağıdan ekle.</p>
+      )}
+
+      <div className="space-y-2.5">
+        {ekliBankalar.map((banka) => {
+          const goster = !!gosterilen[banka];
+          const duzenle = !!duzenlenen[banka];
+          const mevcut = (kartSifreleri[banka] || "");
+          return (
+            <div key={banka} className="rounded-xl px-3 py-2.5 ince-cerceve grup-satir">
+              <div className="flex items-center gap-2">
+                <input value={mevcut} onChange={(e) => duzenle && sifreDegistir(banka, e.target.value)}
+                  type={goster ? "text" : "password"} inputMode="numeric" autoComplete="off" placeholder="••••••"
+                  readOnly={!duzenle} aria-label={`${banka} şifresi`}
+                  className={kutuSinifi + (goster && mevcut ? " border-[#C9A227]" : "") + (duzenle ? " border-[#3E5C9A]" : "")} />
+                <button onClick={() => !duzenle && setGosterilen((g) => ({ ...g, [banka]: !g[banka] }))}
+                  className="text-[11px] font-medium flex-1 min-w-0 truncate text-left active:scale-95"
+                  title={duzenle ? "Önce düzenlemeyi bitir (✓)" : "Dokun: şifreyi göster / gizle"}>
+                  <span className={goster ? "text-[#C9A227]" : "text-[#1B2430]"}>{duzenle ? "✍️ " : (goster ? "🔓 " : "🔒 ")}{banka}</span>
+                </button>
+                {duzenle ? (
+                  <button onClick={() => duzenlemeyiBitir(banka)}
+                    className="text-sm text-[#2F6E5C] font-semibold flex-shrink-0" title="Düzenlemeyi bitir ve kilitle">✅</button>
+                ) : (
+                  <button onClick={() => { setDuzenlenen((d) => ({ ...d, [banka]: true })); setGosterilen((g) => ({ ...g, [banka]: true })); }}
+                    className="text-[#6B7280] flex-shrink-0" title="Şifreyi değiştir">✏️</button>
+                )}
+                <button onClick={() => bankaSil(banka)} className="text-[#B24C34]/60 hover:text-[#B24C34] flex-shrink-0" title="Bankayı kaldır">🗑</button>
+              </div>
+
+              {duzenle && (sifreHavuzu || []).length > 0 && (
+                <div className="mt-2">
+                  <p className="text-[9px] text-[#8A8272] mb-1">Öneriler — dokunduğun şifre olur; ya da kutuya yeni bir şifre yaz:</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {sifreHavuzu.map((s) => {
+                      const secili = s === mevcut;
+                      return (
+                        <button key={s} onClick={() => sifreDegistir(banka, s)}
+                          className={"text-[11px] font-mono rounded-full border px-2.5 py-1 active:scale-95 " + (secili ? "border-[#C9A227] chip-altin font-semibold" : "ince-cerceve text-[#4A4438] grup-satir")}>
+                          {secili ? "✓ " : ""}{s}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              {!duzenle && (
+                <p className="text-[9px] text-[#8A8272] mt-1">
+                  {goster ? "🙈 Gizlemek için banka adına dokun" : "👁 Şifreyi görmek için banka adına dokun"} · ✏️ ile değiştir
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <select value="" onChange={(e) => bankaEkle(e.target.value)} disabled={kalanBankalar.length === 0}
+        className="w-full text-xs rounded-lg border border-[#D8D0BE] bg-white px-2 py-2 text-[#1B2430] mt-3">
+        <option value="">＋ Banka ekle…</option>
+        {kalanBankalar.map((b) => <option key={b} value={b}>{b}</option>)}
+      </select>
+
+      {kullanilanBankalar.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mt-2">
+          {kullanilanBankalar.map((b) => (
+            <button key={b} onClick={() => bankaEkle(b)} className="text-[10px] rounded-full border border-[#C9A227] chip-altin px-2 py-0.5">＋ {b}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AyarlarBolumu({ veriyiTopla, veriyiGeriYukle, bankaBakiye, setBankaBakiye, vadeliYillikFaiz, setVadeliYillikFaiz, stopajOrani, setStopajOrani, karanlikMod, setKaranlikMod, kartSifreleri, setKartSifreleri, sifreHavuzu, setSifreHavuzu, krediKartlari }) {
+  const numaraGirdisi = "text-xs rounded-lg border border-[#D8D0BE] bg-white px-3 py-2 text-[#1B2430] tabular-nums w-24 text-right";
+  return (
+    <div className="space-y-3 pb-4 anim-gir">
+
+      {/* --- Banka kartı şifreleri --- */}
+      <SifrelerBolumu kartSifreleri={kartSifreleri} setKartSifreleri={setKartSifreleri} sifreHavuzu={sifreHavuzu} setSifreHavuzu={setSifreHavuzu} kartlar={krediKartlari} />
+
+      {/* --- Finansal oranlar --- */}
+      <div className="rounded-2xl bg-white p-5 shadow-sm kart-cerceve">
+        <div className="flex items-center gap-2 mb-1"><span>⚙️</span><h3 className="font-semibold text-[#1B2430] tracking-tight">Finansal Oranlar</h3></div>
+        <p className="text-[11px] text-[#8A8272] mb-4 leading-relaxed">Bu oranlar 💰 Banka sekmesindeki ödeme planı ve getiri hesaplarında kullanılır.</p>
+
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium text-[#1B2430]">Vadeli hesap yıllık faizi</p>
+              <p className="text-[10px] text-[#8A8272]">Para vadeli hesapta beklerken kazandırdığı yıllık oran</p>
+            </div>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <input type="number" min="0" max="500" step="0.5" value={vadeliYillikFaiz}
+                onChange={(e) => setVadeliYillikFaiz(parseFloat(e.target.value) || 0)} className={numaraGirdisi} />
+              <span className="text-xs text-[#8A8272]">%</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium text-[#1B2430]">Vadeli stopaj oranı</p>
+              <p className="text-[10px] text-[#8A8272]">Faiz getirisi üzerinden kesilen vergi</p>
+            </div>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <input type="number" min="0" max="100" step="1" value={stopajOrani}
+                onChange={(e) => setStopajOrani(parseFloat(e.target.value) || 0)} className={numaraGirdisi} />
+              <span className="text-xs text-[#8A8272]">%</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium text-[#1B2430]">Banka hesabımdaki para</p>
+              <p className="text-[10px] text-[#8A8272]">💰 Banka sekmesinde de değiştirebilirsin</p>
+            </div>
+            <input value={bankaBakiye ? bankaBakiye.toLocaleString("tr-TR") : ""} inputMode="decimal" placeholder="0"
+              onChange={(e) => {
+                const cozulmus = parseFloat(e.target.value.replace(/\./g, "").replace(/,/g, ".")) || 0;
+                setBankaBakiye(cozulmus);
+              }} className={numaraGirdisi} />
+          </div>
+        </div>
+      </div>
+
+      {/* --- Görünüm --- */}
+      <div className="rounded-2xl bg-white p-5 shadow-sm kart-cerceve">
+        <div className="flex items-center gap-2 mb-3"><span>🎨</span><h3 className="font-semibold text-[#1B2430] tracking-tight">Görünüm</h3></div>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-[#1B2430]">Karanlık mod</p>
+            <p className="text-[10px] text-[#8A8272]">{karanlikMod ? "Şu anda koyu tema açık 🌙" : "Şu anda aydınlık tema açık ☀️"}</p>
+          </div>
+          <button onClick={() => setKaranlikMod(!karanlikMod)}
+            className={"relative w-12 h-7 rounded-full transition-colors flex-shrink-0 " + (karanlikMod ? "bg-[#C9A227]" : "bg-[#D8D0BE]")}
+            role="switch" aria-checked={karanlikMod} aria-label="Karanlık mod">
+            <span className={"absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all " + (karanlikMod ? "left-[22px]" : "left-0.5")} />
+          </button>
+        </div>
+      </div>
+
+      {/* --- Yedekleme --- */}
+      <YedeklemeBolumu veriyiTopla={veriyiTopla} veriyiGeriYukle={veriyiGeriYukle} />
+    </div>
+  );
+}
+
 function DokumBolumu({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler }) {
   const [ofset, setOfset] = useState(0);
   const { etiket } = ayBilgisi(ofset);
@@ -1235,7 +2257,7 @@ function DokumBolumu({ gelirler, sabitGiderler, abonelikler, aracGiderleri, kred
     ...aracGiderleri.map((k) => ({ ...k, tip: "gider" })),
     ...krediler.map((k) => ({ ...k, ad: `${k.banka} · ${k.ad}`, tip: "gider" })),
   ];
-  const tarihli = tumKalemler.filter((k) => k.gun).sort((a, b) => a.gun - b.gun);
+  const tarihli = tumKalemler.filter((k) => k.gun).sort((a, b) => gunSiralamaDegeri(a.gun) - gunSiralamaDegeri(b.gun));
   const tarihsiz = tumKalemler.filter((k) => !k.gun);
   const sirali = [...tarihli, ...tarihsiz];
 
@@ -1250,7 +2272,7 @@ function DokumBolumu({ gelirler, sabitGiderler, abonelikler, aracGiderleri, kred
   const net = toplamGelir - toplamGider;
 
   return (
-    <div className="space-y-5 pb-10">
+    <div className="space-y-5 pb-10 anim-gir">
       <div className="rounded-2xl bg-[#1B2430] p-4 flex items-center justify-between">
         <button onClick={() => setOfset((o) => o - 1)} className="text-[#8A93A3] hover:text-white p-1">‹</button>
         <span className="font-serif text-lg font-semibold text-[#F1ECE1]">{etiket}</span>
@@ -1264,14 +2286,14 @@ function DokumBolumu({ gelirler, sabitGiderler, abonelikler, aracGiderleri, kred
         {satirlar.map((k, i) => (
           <div key={k.id + i} className="flex items-center justify-between px-4 py-3 border-b border-[#F1ECE1] last:border-0">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#F1ECE1] flex items-center justify-center text-xs font-semibold text-[#6B7280]">{k.gun ? k.gun : "—"}</div>
+              <div className="w-9 h-9 rounded-full bg-[#F1ECE1] flex items-center justify-center text-xs font-semibold text-[#6B7280]">{k.gun ? (k.gun === "son" ? "son" : k.gun) : "—"}</div>
               <div>
                 <p className="text-sm text-[#1B2430]">{k.ad}</p>
-                <p className="text-[11px] text-[#8A8272]">{k.gun ? `Her ayın ${k.gun}'i` : "Tarihsiz"}</p>
+                <p className="text-[11px] text-[#8A8272]">{k.gun ? `Her ayın ${gunEtiketi(k.gun)}` : "Tarihsiz"}</p>
               </div>
             </div>
             <div className="text-right">
-              <p className="font-mono text-sm font-medium" style={{ color: k.tip === "gelir" ? "#2F6E5C" : "#B24C34" }}>
+              <p className={"font-mono text-sm font-medium " + (k.tip === "gelir" ? "yesil-tutar" : "kirmizi-tutar")}>
                 {k.tip === "gelir" ? "+" : "−"}{tl(k.tutar)}
               </p>
               <p className="text-[11px] text-[#8A8272] font-mono">bakiye {tl(k.bakiye)}</p>
@@ -1283,7 +2305,7 @@ function DokumBolumu({ gelirler, sabitGiderler, abonelikler, aracGiderleri, kred
       <div className="rounded-2xl bg-[#F1ECE1] p-4 flex gap-3">
         <div className="flex-1"><p className="text-xs text-[#6B7280]">Toplam Gelir</p><p className="font-mono text-sm font-semibold text-[#2F6E5C]">{tl(toplamGelir)}</p></div>
         <div className="flex-1"><p className="text-xs text-[#6B7280]">Toplam Gider</p><p className="font-mono text-sm font-semibold text-[#B24C34]">{tl(toplamGider)}</p></div>
-        <div className="flex-1"><p className="text-xs text-[#6B7280]">Net</p><p className="font-mono text-sm font-semibold" style={{ color: net >= 0 ? "#C9A227" : "#E1786A" }}>{tl(net)}</p></div>
+        <div className="flex-1"><p className="text-xs text-[#6B7280]">Net</p><p className={"font-mono text-sm font-semibold " + (net >= 0 ? "chip-altin" : "kirmizi-tutar")}>{tl(net)}</p></div>
       </div>
       <p className="text-[11px] text-[#8A8272] leading-relaxed">Bu döküm, düzenli (tekrar eden) kalemlerine göre hesaplanır. Tekrar günü belirtmediğin kalemler her ayın toplamına dahil olur ama listede "Tarihsiz" görünür.</p>
     </div>
@@ -1300,6 +2322,413 @@ function OzetKarti({ label, deger, renk, alt }) {
   );
 }
 
+function YaklasanOdeme({ abonelikler, krediler, kartlar }) {
+  const kalemler = [
+    ...abonelikler.map((k) => ({ ad: k.ad, tutar: k.tutar, gun: k.gun, ikon: "🔁" })),
+    ...krediler.map((k) => ({ ad: `${k.banka} · ${k.ad}`, tutar: k.tutar, gun: k.gun, ikon: "🏦" })),
+    ...kartlar.map((k) => ({ ad: `${k.banka} · son ödeme`, tutar: null, gun: k.gun, ikon: "💳" })),
+  ]
+    .map((k) => ({ ...k, kalan: sonrakiTekrarGunSayisi(k.gun) }))
+    .filter((k) => k.kalan !== null && k.kalan <= 7)
+    .sort((a, b) => a.kalan - b.kalan);
+
+  if (kalemler.length === 0) return null;
+
+  return (
+    <div className="rounded-2xl bg-white p-4 kart-cerceve anim-gir">
+      <p className="text-xs font-medium text-[#6B7280] mb-2.5">Yaklaşan ödemeler · 7 gün</p>
+      <div className="space-y-0.5">
+        {kalemler.map((k, i) => (
+          <div key={i} className="flex items-center justify-between py-1.5">
+            <div className="flex items-center gap-2.5 text-sm min-w-0">
+              <span className="text-base">{k.ikon}</span>
+              <span className="text-[#1B2430] truncate">{k.ad}</span>
+              {k.kalan === 0
+                ? <span className="text-[11px] font-semibold text-[#B24C34] whitespace-nowrap">bugün</span>
+                : <span className="text-[11px] text-[#8A8272] whitespace-nowrap">{k.kalan} gün</span>}
+            </div>
+            {k.tutar != null && <span className="font-mono text-sm text-[#4A4438] whitespace-nowrap ml-2">{tl(k.tutar)}</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Ödeme planını hesaplayan ortak fonksiyon — Banka ve Özet sekmelerinde kullanılır
+function odemePlaniOlustur({ sabitGiderler, abonelikler, krediler, kartlar, bankaBakiye, vadeliYillikFaiz, stopajOrani }) {
+  const bugun = new Date();
+  const gunlukFaizNet = ((vadeliYillikFaiz || 0) / 100) / 360 * (1 - (stopajOrani || 0) / 100);
+  const tarihEtiketi = (t) => `${t.getDate()} ${AY_ADLARI[t.getMonth()].slice(0, 3)}`;
+  const odemeler = [
+    ...sabitGiderler.map((k) => ({ ad: k.ad, tutar: k.tutar, gun: k.gun, ikon: "🏠", kaynak: "fatura" })),
+    ...abonelikler.map((k) => ({ ad: k.ad, tutar: k.tutar, gun: k.gun, ikon: "🔁", kaynak: "abonelik" })),
+    ...krediler.map((k) => ({ ad: `${k.banka} · ${k.ad}`, tutar: k.tutar, gun: k.gun, ikon: "🏦", kaynak: "kredi" })),
+    ...kartlar.map((k) => ({ ad: `${k.banka} · kart asgarisi`, tutar: Math.max(k.bakiye * k.asgariYuzde / 100, 0), gun: k.gun, ikon: "💳", kaynak: "kart" })),
+  ]
+    .filter((k) => k.gun && k.tutar > 0)
+    .map((k) => {
+      const kalanGun = sonrakiTekrarGunSayisi(k.gun);
+      const odemeTarihi = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + kalanGun);
+      const cekilisTarihi = new Date(odemeTarihi);
+      cekilisTarihi.setDate(cekilisTarihi.getDate() - 1);
+      const vadeGun = Math.max(Math.round((cekilisTarihi - bugun) / 86400000), 0);
+      return { ...k, kalanGun, odemeTarihi, cekilisTarihi, vadeGun, getir: k.tutar * vadeGun * gunlukFaizNet };
+    })
+    .sort((a, b) => a.kalanGun - b.kalanGun);
+  const toplamOdeme = odemeler.reduce((s, k) => s + k.tutar, 0);
+  const toplamGetiri = odemeler.reduce((s, k) => s + k.getir, 0);
+  const agirlikliVade = toplamOdeme ? odemeler.reduce((s, k) => s + k.tutar * k.vadeGun, 0) / toplamOdeme : 0;
+  const kalanPara = Math.max(bankaBakiye - toplamOdeme, 0);
+  const yetmez = bankaBakiye < toplamOdeme;
+  const acik = toplamOdeme - bankaBakiye;
+  return { odemeler, toplamOdeme, toplamGetiri, agirlikliVade, kalanPara, yetmez, acik, tarihEtiketi };
+}
+
+const PLAN_KAYNAK_RENK = { fatura: "#C9A227", abonelik: "#8A5FBF", kredi: "#3E5C9A", kart: "#1F7A47" };
+const PLAN_KAYNAK_ETIKET = { fatura: "Fatura & Gider", abonelik: "Abonelik", kredi: "Kredi", kart: "Kart Asgarisi" };
+
+// Özet sekmesindeki grafikli ödeme planı
+function OzetOdemePlani({ sabitGiderler, abonelikler, krediler, kartlar, bankaBakiye, vadeliYillikFaiz, stopajOrani }) {
+  const plan = odemePlaniOlustur({ sabitGiderler, abonelikler, krediler, kartlar, bankaBakiye, vadeliYillikFaiz, stopajOrani });
+  const odemeler = plan.odemeler;
+
+  // --- Para çıkış takvimi: her gün ne kadar para hesaptan çıkar ---
+  const horizon = Math.max(...odemeler.map((k) => k.vadeGun), 7) + 1;
+  const W = 296, chartH = 66, maxH = 54;
+  const sutunlar = [];
+  for (let d = 0; d <= horizon; d++) {
+    const gununOdemeleri = odemeler.filter((k) => k.vadeGun === d);
+    sutunlar.push({ gun: d, odemeler: gununOdemeleri, toplam: gununOdemeleri.reduce((s, k) => s + k.tutar, 0) });
+  }
+  const sutunMax = Math.max(...sutunlar.map((s) => s.toplam), 1);
+  const sutunGenislik = W / horizon;
+
+  // --- Kaynak dağılımı donut ---
+  const kaynaklar = ["fatura", "abonelik", "kredi", "kart"];
+  const kaynakToplamlar = kaynaklar
+    .map((kk) => ({ id: kk, toplam: odemeler.filter((k) => k.kaynak === kk).reduce((s, k) => s + k.tutar, 0) }))
+    .filter((k) => k.toplam > 0);
+  const donutToplam = kaynakToplamlar.reduce((s, k) => s + k.toplam, 0);
+  const donutR = 38, donutC = 2 * Math.PI * donutR;
+  let donutAcc = 0;
+  const donutDilimler = kaynakToplamlar.map((k) => {
+    const frac = k.toplam / donutToplam;
+    const dilim = { ...k, frac, dash: frac * donutC, ofset: -donutAcc * donutC };
+    donutAcc += frac;
+    return dilim;
+  });
+
+  if (odemeler.length === 0) {
+    return (
+      <div className="rounded-2xl bg-white p-5 kart-cerceve">
+        <p className="text-xs font-medium text-[#6B7280] mb-1">📅 Önerilen ödeme planı</p>
+        <p className="text-[11px] text-[#8A8272] leading-relaxed">Kredi, abonelik veya kartlara ödeme günü (gün) eklediğinde, paranın vadeli hesapta en çok faiz kazanmasını sağlayan çekiliş planı burada grafiklerle çıkar.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="rounded-2xl bg-white p-5 kart-cerceve">
+        <p className="text-xs font-medium text-[#6B7280] mb-0.5">📅 Önerilen ödeme planı</p>
+        <p className="text-[10px] text-[#8A8272] mb-3">Para vadeli hesapta mümkün olduğunca kalsın diye her ödeme, son ödeme gününün <b>1 gün önceki</b> günü çekilmeli.</p>
+
+        {/* Para çıkış takvimi */}
+        <p className="text-[10px] uppercase tracking-wider text-[#8A8272] mb-1.5">Hesaptan para çıkışı · önümüzdeki {horizon} gün</p>
+        <svg viewBox={`0 0 ${W} ${chartH}`} className="w-full" role="img" aria-label="Günlük para çıkış grafiği">
+          {[...Array(Math.ceil(horizon / 5) + 1)].map((_, i) => {
+            const d = i * 5;
+            if (d === 0 || d > horizon) return null;
+            return (
+              <text key={i} x={d * sutunGenislik} y={chartH - 2} textAnchor="middle" fontSize="7" className="grafik-az">{d}</text>
+            );
+          })}
+          <text x={2} y={chartH - 2} fontSize="7" className="grafik-az">bugün</text>
+          {sutunlar.map((s) => {
+            let yukseklik = 0;
+            return (
+              <g key={s.gun}>
+                {s.odemeler.map((k, i) => {
+                  const h = (k.tutar / sutunMax) * maxH;
+                  const y = chartH - 10 - yukseklik - h;
+                  yukseklik += h;
+                  return (
+                    <rect key={i} x={s.gun * sutunGenislik} y={y} width={Math.max(sutunGenislik - 1.5, 1)} height={h}
+                      fill={PLAN_KAYNAK_RENK[k.kaynak]} rx="1">
+                      <title>{`${k.ad}: ${tl(k.tutar)} — ${plan.tarihEtiketi(k.cekilisTarihi)} çekiliş`}</title>
+                    </rect>
+                  );
+                })}
+              </g>
+            );
+          })}
+        </svg>
+        <div className="flex flex-wrap gap-2 mt-1.5">
+          {kaynakToplamlar.map((k) => (
+            <span key={k.id} className="flex items-center gap-1 text-[9px] text-[#8A8272]">
+              <span className="w-2 h-2 rounded-sm inline-block" style={{ backgroundColor: PLAN_KAYNAK_RENK[k.id] }} />
+              {PLAN_KAYNAK_ETIKET[k.id]} · {tl(k.toplam)}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Dağılım donut + plan listesi */}
+      <div className="rounded-2xl bg-white p-5 kart-cerceve">
+        <p className="text-[10px] uppercase tracking-wider text-[#8A8272] mb-1.5">Bu dönem ödeme dağılımı</p>
+        <div className="flex items-center gap-4">
+          <svg viewBox="0 0 100 100" className="w-24 h-24 flex-shrink-0" role="img" aria-label="Ödeme dağılımı">
+            <circle cx="50" cy="50" r={donutR} fill="none" stroke="#EDE8DB" strokeWidth="14" />
+            {donutDilimler.map((d) => (
+              <circle key={d.id} cx="50" cy="50" r={donutR} fill="none" stroke={PLAN_KAYNAK_RENK[d.id]} strokeWidth="14"
+                strokeDasharray={`${d.dash} ${donutC - d.dash}`} strokeDashoffset={d.ofset} transform="rotate(-90 50 50)">
+                <title>{`${PLAN_KAYNAK_ETIKET[d.id]}: ${tl(d.toplam)} (%${Math.round(d.frac * 100)})`}</title>
+              </circle>
+            ))}
+            <text x="50" y="47" textAnchor="middle" fontSize="9" className="grafik-az">Toplam</text>
+            <text x="50" y="59" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1B2430">{donutToplam >= 10000 ? `${(donutToplam / 1000).toFixed(1)}B` : Math.round(donutToplam)}</text>
+          </svg>
+          <div className="flex-1 min-w-0 space-y-1">
+            {donutDilimler.map((d) => (
+              <div key={d.id} className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <span className="w-2 h-2 rounded-full inline-block flex-shrink-0" style={{ backgroundColor: PLAN_KAYNAK_RENK[d.id] }} />
+                  <span className="text-[10px] text-[#4A4438] truncate">{PLAN_KAYNAK_ETIKET[d.id]}</span>
+                </span>
+                <span className="font-mono text-[10px] text-[#4A4438] tabular-nums flex-shrink-0">%{Math.round(d.frac * 100)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="text-[10px] uppercase tracking-wider text-[#8A8272] mt-4 mb-1.5">Çekiliş sırası</p>
+        <div className="space-y-1.5">
+          {odemeler.map((k, i) => (
+            <div key={i} className="rounded-lg px-2.5 py-2 ince-cerceve grup-satir">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span>{k.ikon}</span>
+                  <span className="text-[11px] font-medium text-[#1B2430] truncate">{k.ad}</span>
+                </div>
+                <span className="font-mono text-[11px] text-[#4A4438] tabular-nums whitespace-nowrap flex-shrink-0">{tl(k.tutar)}</span>
+              </div>
+              <div className="flex items-center justify-between mt-1 text-[10px]">
+                <span className="text-[#8A8272]">
+                  📤 Ödeme: <b className="text-[#4A4438]">{plan.tarihEtiketi(k.odemeTarihi)}</b>
+                  {" · "}🏦 Hesaptan çekiliş: <b className="text-[#4A4438]">{plan.tarihEtiketi(k.cekilisTarihi)}</b>
+                </span>
+                <span className="whitespace-nowrap font-medium text-[#2F6E5C]">{k.vadeGun} gün vadeli · +{tl(k.getir)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Özet */}
+      <div className="rounded-2xl bg-[#1B2430] p-4">
+        <p className="text-[11px] uppercase tracking-wider text-[#8A93A3] mb-2">Bu dönem plan özeti</p>
+        <div className="grid grid-cols-3 gap-3">
+          <div>
+            <p className="text-[10px] text-[#8A93A3]">Ödenecek</p>
+            <p className="font-mono text-sm font-semibold text-[#F1ECE1] tabular-nums">{tl(plan.toplamOdeme)}</p>
+          </div>
+          <div>
+            <p className="text-[10px] text-[#8A93A3]">Ort. vadeli gün</p>
+            <p className="font-mono text-sm font-semibold text-[#F1ECE1] tabular-nums">{Math.round(plan.agirlikliVade)} gün</p>
+          </div>
+          <div>
+            <p className="text-[10px] text-[#8A93A3]">Tahmini net getiri</p>
+            <p className="font-mono text-sm font-semibold text-[#7FBFA6] tabular-nums">+{tl(plan.toplamGetiri)}</p>
+          </div>
+        </div>
+        <p className="text-[10px] text-[#8A93A3] mt-2.5 leading-relaxed">💡 Getiri: her ödeme tutarı, vadeli hesaptan çekileceği güne kadar %{vadeliYillikFaiz} yıllık faizle çalışır (stopaj %{stopajOrani} düşülmüş, 360 gün baz).</p>
+      </div>
+
+      <div className="rounded-xl p-3 ince-cerceve">
+        <p className="text-[10px] leading-relaxed text-[#8A8272]">
+          🎯 <b className="text-[#4A4438]">Nasıl karar vermeli?</b> Fatura, abonelik ve kredi taksitlerini son günde ödemek maliyetsizdir — para vadeli çalışır. Kredi kartı asgarisinde ise denge farklıdır: erken ödeme, kalan borca işleyecek faizi azaltır; son gün ödeme, paranın vadeli Getirisini artırır. Kart faizin (%) vadeli faizden yüksekse erken ödeme, düşükse son gün ödeme daha avantajlıdır.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Para biriktirme önerileri — kullanıcının gerçek verisinden hesaplanır
+function BiriktirmeOnerileri({ gelirler, abonelikler, kartlar, bankaBakiye, vadeliYillikFaiz, stopajOrani, net, toplamGelir }) {
+  const abonelikToplam = abonelikler.reduce((s, k) => s + k.tutar, 0);
+  const kartBorcToplam = kartlar.reduce((s, k) => s + (k.bakiye || 0), 0);
+  const kartFaizAylik = kartlar.reduce((s, k) => s + (k.bakiye || 0) * (k.faiz || 0) / 100 * (1 + (k.vergiYuzde || 0) / 100), 0);
+  const kartFaizYillik = kartFaizAylik * 12;
+  const vadeliAylikKazanc = bankaBakiye * (vadeliYillikFaiz || 0) / 100 * (1 - (stopajOrani || 0) / 100) / 12;
+  const vadeliYillikKazanc = vadeliAylikKazanc * 12;
+
+  // Bu ayın en büyük kart harcama kategorisi
+  const katToplam = {};
+  kartlar.forEach((k) => (k.islemler || []).forEach((i) => { katToplam[i.kategori] = (katToplam[i.kategori] || 0) + i.tutar; }));
+  const katListesi = Object.entries(katToplam).sort((a, b) => b[1] - a[1]);
+  const kartHarcamaToplam = katListesi.reduce((s, [, v]) => s + v, 0);
+  const enBuyuk = katListesi[0];
+  const enBuyukEtiket = enBuyuk ? (HARCAMA_KATEGORILERI.find((k) => k.id === enBuyuk[0]) || {}).label : null;
+  const enBuyukPay = kartHarcamaToplam ? Math.round(enBuyuk[1] / kartHarcamaToplam * 100) : 0;
+
+  const barMax = Math.max(kartFaizYillik, vadeliYillikKazanc, 1);
+
+  return (
+    <div className="rounded-2xl bg-white p-5 kart-cerceve">
+      <div className="flex items-center gap-2 mb-1"><span>💡</span><h3 className="text-xs font-medium text-[#6B7280] tracking-tight">Para biriktirme önerileri</h3></div>
+      <p className="text-[10px] text-[#8A8272] mb-3">Senin verilerinden hesaplandı — rakamlara dokunma, uygula.</p>
+
+      <div className="space-y-2.5">
+
+        {kartFaizAylik > 0 && (
+          <div className="rounded-xl p-3 ince-cerceve">
+            <p className="text-[11px] font-semibold text-[#1B2430] mb-1">💳 Kart faizi seni yiyor — ödeyebildiğin kadar öde</p>
+            <p className="text-[10px] text-[#8A8272] leading-relaxed">
+              {tl(kartBorcToplam)} kart borcun ayda <b className="text-[#4A4438]">{tl(kartFaizAylik)}</b> faiz işletiyor — yılda <b className="kirmizi-tutar">{tl(kartFaizYillik)}</b>. Aynı para vadeli hesapta ayda yalnızca {tl(vadeliAylikKazanc)} kazandırırdı. Asgari ödeme borcu kapatmaz, faizi büyütür: her fazladan ödediğin ₺1.000, yılda ~{tl(1000 * (kartlar[0]?.faiz || 0) / 100 * 12 * (1 + (kartlar[0]?.vergiYuzde || 0) / 100))} faizden kurtarır.
+            </p>
+            <div className="mt-2 space-y-1.5">
+              {[["💸 Kart faizi (yıllık)", kartFaizYillik, "kirmizi"], ["💰 Vadeli kazanç (yıllık)", vadeliYillikKazanc, "yesil"]].map(([etiket, deger, tip]) => (
+                <div key={etiket} className="flex items-center gap-2">
+                  <span className="text-[9px] text-[#8A8272] w-28 flex-shrink-0">{etiket}</span>
+                  <div className="flex-1 h-2.5 rounded-full overflow-hidden cubuk-iz">
+                    <div className="h-full rounded-full cubuk-anim" style={{ width: `${Math.min(deger / barMax * 100, 100)}%`, backgroundColor: tip === "kirmizi" ? "#B24C34" : "#2F6E5C" }} />
+                  </div>
+                  <span className="font-mono text-[9px] text-[#4A4438] tabular-nums w-16 text-right flex-shrink-0">{tl(deger)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {abonelikToplam > 0 && (
+          <div className="rounded-xl p-3 ince-cerceve">
+            <p className="text-[11px] font-semibold text-[#1B2430] mb-1">🔁 Abonelik denetimi yap</p>
+            <p className="text-[10px] text-[#8A8272] leading-relaxed">
+              Aboneliklerin ayda <b className="text-[#4A4438]">{tl(abonelikToplam)}</b> — yılda <b className="kirmizi-tutar">{tl(abonelikToplam * 12)}</b>. Son 2 ayda hiç açmadığın bir uygulamayı iptal etmek, yılda o aboneliğin 12 katını cebinde bırakır. Abonelik sekmesinden gözden geçir.
+            </p>
+          </div>
+        )}
+
+        {enBuyuk && enBuyuk[1] > 0 && (
+          <div className="rounded-xl p-3 ince-cerceve">
+            <p className="text-[11px] font-semibold text-[#1B2430] mb-1">🛍️ En büyük kategoriye dokun</p>
+            <p className="text-[10px] text-[#8A8272] leading-relaxed">
+              Bu ay kart harcamalarının <b className="text-[#4A4438]">%{enBuyukPay}</b>'i ({tl(enBuyuk[1])}) <b className="text-[#4A4438]">{enBuyukEtiket}</b> kategorisine gitti. Sadece %10 kısaltmak, ayda <b className="yesil-tutar">{tl(enBuyuk[1] * 0.1)}</b>, yılda <b className="yesil-tutar">{tl(enBuyuk[1] * 1.2)}</b> biriktirir.
+            </p>
+          </div>
+        )}
+
+        {toplamGelir > 0 && net > 0 && (
+          <div className="rounded-xl p-3 ince-cerceve">
+            <p className="text-[11px] font-semibold text-[#1B2430] mb-1">🐖 Önce kendine öde</p>
+            <p className="text-[10px] text-[#8A8272] leading-relaxed">
+              Ay sonu fazlan <b className="text-[#4A4438]">{tl(net)}</b>. Ama ay sonunu bekleme: gelir yattığı gün otomatik talimatla fazlanın yarısını ({tl(net / 2)}) vadeli hesaba aktar. Ele geçmeyen para harcanmaz — bu tek alışkanlık yılda <b className="yesil-tutar">{tl(net / 2 * 12)}</b> biriktirir.
+            </p>
+          </div>
+        )}
+        {toplamGelir > 0 && net <= 0 && (
+          <div className="rounded-xl p-3 ince-cerceve">
+            <p className="text-[11px] font-semibold text-[#1B2430] mb-1">⚠️ Önce denge, sonra birikim</p>
+            <p className="text-[10px] text-[#8A8272] leading-relaxed">
+              Giderlerin gelirini {tl(-net)} aşıyor. Birikim yapmadan önce bu açığı kapat: en büyük kategoriden başlayarak harcamayı gelirin %90'ına çekmeyi hedefle.
+            </p>
+          </div>
+        )}
+
+        {bankaBakiye > 0 && vadeliYillikKazanc > 0 && (
+          <div className="rounded-xl p-3 ince-cerceve">
+            <p className="text-[11px] font-semibold text-[#1B2430] mb-1">💰 Paran çalışsın</p>
+            <p className="text-[10px] text-[#8A8272] leading-relaxed">
+              Hesabındaki <b className="text-[#4A4438]">{tl(bankaBakiye)}</b>, vadesizde uyursa hiçbir şey kazanmaz. Vadeli %{vadeliYillikFaiz} faizle tam yıl beklerse stopaj sonrası <b className="yesil-tutar">{tl(vadeliYillikKazanc)}</b> kazandırır — faizsiz para, her gün küçük bir kayıp.
+            </p>
+          </div>
+        )}
+
+        <div className="rounded-xl p-3 bg-[#1B2430]">
+          <p className="text-[11px] font-semibold text-[#F1ECE1] mb-1.5">🧠 Altın kurallar</p>
+          <ul className="text-[10px] text-[#8A93A3] leading-relaxed space-y-1 list-none">
+            <li>• <b className="text-[#F1ECE1]">24 saat kuralı:</b> dürtüsel alışverişte bir gün bekle — çoğu istek sabahla birlikte söner.</li>
+            <li>• <b className="text-[#F1ECE1]">50/30/20:</b> gelirin %50'si zorunlu gider, %30'u keyif, %20'si birikim olsun.</li>
+            <li>• <b className="text-[#F1ECE1]">Faturaları otomatik talimata bağla:</b> gecikme faizi ödememek bedava kazançtır.</li>
+            <li>• <b className="text-[#F1ECE1]">Taksit, gelecekten borç almaktır:</b> toplam yükümlülüğün %40'ını aşmasın.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BankaBolumu({ bankaBakiye, setBankaBakiye, vadeliYillikFaiz, setVadeliYillikFaiz, stopajOrani, setStopajOrani, sabitGiderler, abonelikler, krediler, kartlar, onAyarlaraGit, onOzeteGit }) {
+  const [bakiyeMetni, setBakiyeMetni] = useState(bankaBakiye ? String(bankaBakiye).replace(".", ",") : "");
+  useEffect(() => {
+    setBakiyeMetni(bankaBakiye ? String(bankaBakiye).replace(".", ",") : "");
+  }, [bankaBakiye]);
+  const tutarCoz = (s) => {
+    if (!s) return 0;
+    let temiz = s.replace(/[^\d.,]/g, "");
+    if (temiz.includes(",")) {
+      temiz = temiz.replace(/\./g, "").replace(",", ".");
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(temiz)) {
+      temiz = temiz.replace(/\./g, "");
+    }
+    return parseFloat(temiz) || 0;
+  };
+
+  const plan = odemePlaniOlustur({ sabitGiderler, abonelikler, krediler, kartlar, bankaBakiye, vadeliYillikFaiz, stopajOrani });
+  const { odemeler, toplamOdeme, kalanPara, yetmez, acik } = plan;
+
+  return (
+    <div className="space-y-3 pb-10 anim-gir">
+
+      {/* --- Banka bakiyesi --- */}
+      <div className="rounded-2xl bg-[#1B2430] p-4">
+        <p className="text-[11px] uppercase tracking-wider text-[#8A93A3] mb-1">Banka hesabımda şu an</p>
+        <div className="flex items-baseline gap-2">
+          <span className="text-2xl text-[#C9A227] font-serif">₺</span>
+          <input value={bakiyeMetni} onChange={(e) => { setBakiyeMetni(e.target.value); setBankaBakiye(tutarCoz(e.target.value) || 0); }}
+            inputMode="decimal" placeholder="0" aria-label="Banka bakiyesi"
+            className="bg-transparent border-none text-2xl font-serif font-semibold text-[#F1ECE1] tabular-nums w-40 p-0" style={{ outline: "none" }} />
+        </div>
+        <button onClick={onAyarlaraGit} className="w-full flex items-center justify-between mt-3 rounded-lg px-2.5 py-1.5" style={{ backgroundColor: "rgba(255,255,255,0.08)" }}>
+          <span className="text-[10px] text-[#8A93A3]">Vadeli %{vadeliYillikFaiz} · Stopaj %{stopajOrani}</span>
+          <span className="text-[10px] text-[#C9A227]">⚙️ Ayarlar'dan değiştir ›</span>
+        </button>
+      </div>
+
+      {/* --- Durum --- */}
+      <div className={`rounded-xl p-3 flex gap-2 ${yetmez ? "bg-[#3A241D]" : "bg-[#2F6E5C]/15"}`}>
+        <span>{yetmez ? "⚠️" : "✅"}</span>
+        {yetmez ? (
+          <p className="text-[11px] leading-relaxed text-[#F1ECE1]">
+            Bu dönem ödenecek toplam <b>{tl(toplamOdeme)}</b> — bakiyen <b>{tl(bankaBakiye)}</b>. {tl(acik)} açığın var. Kart asgarilerini düşük tutmak veya bir ödemeyi ertelemek gerekebilir.
+          </p>
+        ) : (
+          <p className="text-[11px] leading-relaxed text-[#2F6E5C]">
+            Ödemeler karşılanıyor. Tüm ödemeler sonrası elinde <b>{tl(kalanPara)}</b> kalır.
+          </p>
+        )}
+      </div>
+
+      {/* --- Plan Özet'te --- */}
+      <div className="rounded-2xl bg-white p-4 kart-cerceve">
+        <p className="text-xs font-medium text-[#6B7280] mb-0.5">📅 Önerilen ödeme planı</p>
+        {odemeler.length > 0 ? (
+          <>
+            <p className="text-[10px] text-[#8A8272] mb-3">Bu dönem <b className="text-[#4A4438]">{tl(toplamOdeme)}</b> ödeme var · tahmini vadeli getiri <b className="yesil-tutar">+{tl(plan.toplamGetiri)}</b></p>
+            <button onClick={onOzeteGit} className="w-full flex items-center justify-between rounded-lg px-3 py-2 bg-[#1B2430] active:scale-95">
+              <span className="text-[11px] font-medium text-[#F1ECE1]">📊 Grafikli planı ve çıkış takvimini gör</span>
+              <span className="text-[11px] text-[#C9A227]">Özet'te ›</span>
+            </button>
+          </>
+        ) : (
+          <p className="text-[10px] text-[#8A8272]">Ödeme günü tanımlı kalem yok — krediler, abonelikler veya kartlara ödeme günü (gün) eklersen plan Özet'te otomatik çıkar.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function HesapKitap() {
   const [sekme, setSekme] = useState("ozet");
   const [gelirler, setGelirler] = useState([]);
@@ -1308,6 +2737,12 @@ function HesapKitap() {
   const [aracGiderleri, setAracGiderleri] = useState([]);
   const [krediler, setKrediler] = useState([]);
   const [krediKartlari, setKrediKartlari] = useState([]);
+  const [isyeriHafiza, setIsyeriHafiza] = useState({});
+  const [bankaBakiye, setBankaBakiye] = useState(0);
+  const [vadeliYillikFaiz, setVadeliYillikFaiz] = useState(40);
+  const [stopajOrani, setStopajOrani] = useState(10);
+  const [kartSifreleri, setKartSifreleri] = useState({});
+  const [sifreHavuzu, setSifreHavuzu] = useState([]);
   const [karanlikMod, setKaranlikMod] = useState(false);
   const [yukleniyor, setYukleniyor] = useState(true);
 
@@ -1322,6 +2757,24 @@ function HesapKitap() {
         setAracGiderleri(parsed.aracGiderleri || []);
         setKrediler(parsed.krediler || []);
         setKrediKartlari(parsed.krediKartlari || []);
+        setIsyeriHafiza(parsed.isyeriHafiza || {});
+        setBankaBakiye(parsed.bankaBakiye || 0);
+        if (parsed.vadeliYillikFaiz != null) setVadeliYillikFaiz(parsed.vadeliYillikFaiz);
+        if (parsed.stopajOrani != null) setStopajOrani(parsed.stopajOrani);
+        // Eski 5'li şifre kaydını tek şifre düzenine çevir; hepsini öneri havuzuna aktar
+        const hamSifreler = parsed.kartSifreleri || {};
+        const duzeltilmisSifreler = {};
+        const havuz = Array.isArray(parsed.sifreHavuzu) ? [...parsed.sifreHavuzu] : [];
+        Object.entries(hamSifreler).forEach(([b, v]) => {
+          if (Array.isArray(v)) {
+            v.filter(Boolean).forEach((x) => { if (!havuz.includes(x)) havuz.push(x); });
+            duzeltilmisSifreler[b] = v.find(Boolean) || "";
+          } else {
+            duzeltilmisSifreler[b] = v || "";
+          }
+        });
+        setKartSifreleri(duzeltilmisSifreler);
+        setSifreHavuzu(havuz);
         setKaranlikMod(!!parsed.karanlikMod);
       }
     } catch (e) {}
@@ -1330,8 +2783,8 @@ function HesapKitap() {
 
   useEffect(() => {
     if (yukleniyor) return;
-    localStorage.setItem("hesap-kitap-veri", JSON.stringify({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, karanlikMod }));
-  }, [gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, karanlikMod, yukleniyor]);
+    localStorage.setItem("hesap-kitap-veri", JSON.stringify({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, karanlikMod }));
+  }, [gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, karanlikMod, yukleniyor]);
 
   const toplamGelir = gelirler.reduce((s, k) => s + k.tutar, 0);
   const toplamSabitGider = sabitGiderler.reduce((s, k) => s + k.tutar, 0);
@@ -1355,60 +2808,74 @@ function HesapKitap() {
   const net = toplamGelir - toplamGider;
 
   const sekmeler = [
-    { id: "ozet", label: "Özet" },
-    { id: "abonelik", label: "Abonelik" },
-    { id: "arac", label: "Araç" },
-    { id: "krediler", label: "Krediler" },
-    { id: "kart", label: "Kredi Kartı" },
-    { id: "dokum", label: "Dökümler" },
+    { id: "ozet", label: "Özet", ikon: "📊" },
+    { id: "abonelik", label: "Abonelik", ikon: "🔁" },
+    { id: "arac", label: "Araç", ikon: "🚗" },
+    { id: "krediler", label: "Krediler", ikon: "🏦" },
+    { id: "banka", label: "Banka", ikon: "💰" },
+    { id: "kart", label: "Kart", ikon: "💳" },
+    { id: "dokum", label: "Dökümler", ikon: "🧾" },
+    { id: "ayarlar", label: "Ayarlar", ikon: "⚙️" },
   ];
 
   return (
     <div className={`min-h-screen bg-[#F1ECE1] text-[#1B2430] ${karanlikMod ? "tema-koyu" : ""}`}>
-      <div className="bg-[#1B2430] px-5 pt-8 pb-16 rounded-b-[2rem]">
+      <div className="px-5 pt-7 pb-2">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="font-serif text-2xl font-semibold text-[#F1ECE1]">Hesap Kitap</h1>
-            <p className="text-sm text-[#8A93A3] mt-1">Gelirini, giderini, aboneliklerini ve kart borcunu tek yerden gör.</p>
-          </div>
-          <div className="flex flex-col items-end gap-2">
-            <button onClick={() => setKaranlikMod((k) => !k)} className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#F1ECE1] active:scale-95">
-              {karanlikMod ? "☀️" : "🌙"}
-            </button>
-            <div className="flex items-center gap-1.5 text-[#C9A227] text-xs font-medium whitespace-nowrap">
-              <span>📅</span><span>{bugunEtiketi()}</span>
+          <div className="flex items-center gap-3">
+            <Logo boyut={40} />
+            <div>
+              <h1 className="font-serif text-2xl font-semibold text-[#1B2430] tracking-tight">Hesap Kitap</h1>
+              <p className="text-[13px] text-[#6B7280] mt-0.5">Gelir, gider ve kart borcun tek yerde.</p>
             </div>
           </div>
+          <button onClick={() => setKaranlikMod((k) => !k)} className="w-9 h-9 rounded-full border border-[#E0D9C8] flex items-center justify-center text-sm active:scale-95">
+            {karanlikMod ? "☀️" : "🌙"}
+          </button>
         </div>
+        <p className="text-[11px] text-[#8A8272] mt-3">{bugunEtiketi()}</p>
       </div>
 
-      <div className="max-w-md mx-auto -mt-10 px-4">
-        <div className="flex bg-white rounded-full p-1 shadow-md mb-5 overflow-x-auto">
-          {sekmeler.map((t) => (
-            <button key={t.id} onClick={() => setSekme(t.id)}
-              className={`flex-1 whitespace-nowrap px-2 py-2 rounded-full text-sm font-medium ${sekme === t.id ? "bg-[#1B2430] text-white" : "text-[#6B7280]"}`}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-
+      <div className="max-w-md mx-auto px-4 pb-32 pt-5">
         {sekme === "ozet" && (
-          <div className="space-y-5 pb-10">
-            <div className="flex gap-3">
-              <OzetKarti label="Toplam Gelir" deger={toplamGelir} renk="#7FBFA6" />
-              <OzetKarti label="Toplam Gider" deger={toplamGider} renk="#E19E86" />
+          <div className="space-y-5 pb-10 anim-gir">
+            <div className="rounded-2xl bg-white p-5 anim-gir kart-cerceve">
+              <p className="text-xs text-[#6B7280]">{net >= 0 ? "Ay sonu fazlan" : "Ay sonu açığın"}</p>
+              <p className={"font-serif text-[34px] leading-tight font-semibold tabular-nums mt-1 " + (net >= 0 ? "text-[#1B2430]" : "kirmizi-tutar")}>{tl(net)}</p>
+              <div className="flex gap-6 mt-3 pt-3 ince-cizgi">
+                <div className="flex-1">
+                  <p className="text-[11px] text-[#8A8272]">Gelir</p>
+                  <p className="font-mono text-sm font-semibold text-[#2F6E5C] tabular-nums">{tl(toplamGelir)}</p>
+                </div>
+                <div className="flex-1">
+                  <p className="text-[11px] text-[#8A8272]">Gider</p>
+                  <p className="font-mono text-sm font-semibold text-[#B24C34] tabular-nums">{tl(toplamGider)}</p>
+                </div>
+              </div>
             </div>
-            <OzetKarti label={net >= 0 ? "Ay Sonu Fazlan" : "Ay Sonu Açığın"} deger={net}
-              renk={net >= 0 ? "#C9A227" : "#E1786A"} alt={net >= 0 ? "Gelirin giderini karşılıyor." : "Giderin gelirini aşıyor."} />
 
-            <div className="rounded-2xl bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-[#6B7280] mb-2">Gider Dağılımı</p>
-              <div className="space-y-1.5 text-sm">
-                <div className="flex justify-between"><span className="text-[#4A4438]">Sabit Giderler</span><span className="font-mono text-[#B24C34]">{tl(toplamSabitGider)}</span></div>
-                <div className="flex justify-between"><span className="text-[#4A4438]">Abonelikler</span><span className="font-mono text-[#8A5FBF]">{tl(toplamAbonelik)}</span></div>
-                <div className="flex justify-between"><span className="text-[#4A4438]">Araç Giderleri</span><span className="font-mono text-[#2F6E5C]">{tl(toplamArac)}</span></div>
-                <div className="flex justify-between"><span className="text-[#4A4438]">Kredi Taksitleri</span><span className="font-mono text-[#3E5C9A]">{tl(toplamKredi)}</span></div>
-                <div className="flex justify-between"><span className="text-[#4A4438]">Kart Harcamaları (Ekstre)</span><span className="font-mono text-[#C9A227]">{tl(toplamKartHarcamasi)}</span></div>
+            <YaklasanOdeme abonelikler={abonelikler} krediler={krediler} kartlar={krediKartlari} />
+
+            <div className="rounded-2xl bg-white p-4 kart-cerceve">
+              <p className="text-xs font-medium text-[#6B7280] mb-3">Gider dağılımı</p>
+              <div className="space-y-2.5">
+                {[
+                  { label: "Sabit Giderler", deger: toplamSabitGider, renk: "#B24C34" },
+                  { label: "Abonelikler", deger: toplamAbonelik, renk: "#8A5FBF" },
+                  { label: "Araç Giderleri", deger: toplamArac, renk: "#2F6E5C" },
+                  { label: "Kredi Taksitleri", deger: toplamKredi, renk: "#3E5C9A" },
+                  { label: "Kart Harcamaları", deger: toplamKartHarcamasi, renk: "#C9A227" },
+                ].filter((d) => d.deger > 0).map((d) => (
+                  <div key={d.label}>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-[#4A4438]">{d.label}</span>
+                      <span className="font-mono font-medium text-[#4A4438]">{tl(d.deger)}</span>
+                    </div>
+                    <div className="h-1.5 rounded-full overflow-hidden cubuk-iz">
+                      <div className="h-full rounded-full cubuk-anim" style={{ width: `${(d.deger / toplamGider) * 100}%`, backgroundColor: d.renk }} />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -1422,11 +2889,17 @@ function HesapKitap() {
               onEkle={(k) => setSabitGiderler((g) => [...g, k])}
               onGuncelle={(k) => setSabitGiderler((g) => g.map((x) => (x.id === k.id ? k : x)))}
               onSil={(id) => setSabitGiderler((g) => g.filter((x) => x.id !== id))} />
+            <OzetOdemePlani sabitGiderler={sabitGiderler} abonelikler={abonelikler} krediler={krediler} kartlar={krediKartlari}
+              bankaBakiye={bankaBakiye} vadeliYillikFaiz={vadeliYillikFaiz} stopajOrani={stopajOrani} />
+
+            <BiriktirmeOnerileri gelirler={gelirler} abonelikler={abonelikler} kartlar={krediKartlari}
+              bankaBakiye={bankaBakiye} vadeliYillikFaiz={vadeliYillikFaiz} stopajOrani={stopajOrani}
+              net={net} toplamGelir={toplamGelir} />
           </div>
         )}
 
         {sekme === "abonelik" && (
-          <div className="pb-10">
+          <div className="pb-10 anim-gir">
             <AbonelikBolumu kalemler={abonelikler} onEkle={(k) => setAbonelikler((a) => [...a, k])}
               onGuncelle={(k) => setAbonelikler((a) => a.map((x) => (x.id === k.id ? k : x)))}
               onSil={(id) => setAbonelikler((a) => a.filter((x) => x.id !== id))} />
@@ -1434,7 +2907,7 @@ function HesapKitap() {
         )}
 
         {sekme === "arac" && (
-          <div className="pb-10">
+          <div className="pb-10 anim-gir">
             <AracGiderBolumu kalemler={aracGiderleri} kartKalemleri={kartAracKalemleri} onEkle={(k) => setAracGiderleri((a) => [...a, k])}
               onGuncelle={(k) => setAracGiderleri((a) => a.map((x) => (x.id === k.id ? k : x)))}
               onSil={(id) => setAracGiderleri((a) => a.filter((x) => x.id !== id))} />
@@ -1442,18 +2915,30 @@ function HesapKitap() {
         )}
 
         {sekme === "krediler" && (
-          <div className="pb-10">
+          <div className="pb-10 anim-gir">
             <KrediBolumu kalemler={krediler} onEkle={(k) => setKrediler((g) => [...g, k])}
               onGuncelle={(k) => setKrediler((g) => g.map((x) => (x.id === k.id ? k : x)))}
               onSil={(id) => setKrediler((g) => g.filter((x) => x.id !== id))} />
           </div>
         )}
 
+        {sekme === "banka" && (
+          <div className="pb-10 anim-gir">
+            <BankaBolumu bankaBakiye={bankaBakiye} setBankaBakiye={setBankaBakiye}
+              vadeliYillikFaiz={vadeliYillikFaiz} stopajOrani={stopajOrani}
+              sabitGiderler={sabitGiderler} abonelikler={abonelikler} krediler={krediler} kartlar={krediKartlari}
+              onAyarlaraGit={() => setSekme("ayarlar")} onOzeteGit={() => setSekme("ozet")} />
+          </div>
+        )}
+
         {sekme === "kart" && (
-          <div className="pb-10">
+          <div className="pb-10 anim-gir">
             <KartlarBolumu kartlar={krediKartlari} onEkle={(k) => setKrediKartlari((g) => [...g, k])}
               onGuncelle={(k) => setKrediKartlari((g) => g.map((x) => (x.id === k.id ? k : x)))}
-              onSil={(id) => setKrediKartlari((g) => g.filter((x) => x.id !== id))} />
+              onSil={(id) => setKrediKartlari((g) => g.filter((x) => x.id !== id))}
+              isyeriHafiza={isyeriHafiza}
+              onHafizaEkle={(aciklama, kategori) => setIsyeriHafiza((h) => ({ ...h, [isyeriAnahtari(aciklama)]: kategori }))}
+              onHafizaSil={(aciklama) => setIsyeriHafiza((h) => { const k = { ...h }; delete k[isyeriAnahtari(aciklama)]; return k; })} />
           </div>
         )}
 
@@ -1461,9 +2946,9 @@ function HesapKitap() {
           <DokumBolumu gelirler={gelirler} sabitGiderler={sabitGiderler} abonelikler={abonelikler} aracGiderleri={aracGiderleri} krediler={krediler} />
         )}
 
-        <div className="pt-2">
-          <YedeklemeBolumu
-            veriyiTopla={() => ({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, karanlikMod })}
+        {sekme === "ayarlar" && (
+          <AyarlarBolumu
+            veriyiTopla={() => ({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, karanlikMod })}
             veriyiGeriYukle={(veri) => {
               setGelirler(veri.gelirler || []);
               setSabitGiderler(veri.sabitGiderler || []);
@@ -1471,13 +2956,33 @@ function HesapKitap() {
               setAracGiderleri(veri.aracGiderleri || []);
               setKrediler(veri.krediler || []);
               setKrediKartlari(veri.krediKartlari || []);
+              setIsyeriHafiza(veri.isyeriHafiza || {});
+              setBankaBakiye(veri.bankaBakiye || 0);
+              if (veri.vadeliYillikFaiz != null) setVadeliYillikFaiz(veri.vadeliYillikFaiz);
+              if (veri.stopajOrani != null) setStopajOrani(veri.stopajOrani);
+              setKartSifreleri(veri.kartSifreleri || {});
+              setSifreHavuzu(Array.isArray(veri.sifreHavuzu) ? veri.sifreHavuzu : []);
               if (typeof veri.karanlikMod === "boolean") setKaranlikMod(veri.karanlikMod);
             }}
+            kartSifreleri={kartSifreleri} setKartSifreleri={setKartSifreleri} sifreHavuzu={sifreHavuzu} setSifreHavuzu={setSifreHavuzu} krediKartlari={krediKartlari}
+            bankaBakiye={bankaBakiye} setBankaBakiye={setBankaBakiye}
+            vadeliYillikFaiz={vadeliYillikFaiz} setVadeliYillikFaiz={setVadeliYillikFaiz}
+            stopajOrani={stopajOrani} setStopajOrani={setStopajOrani}
+            karanlikMod={karanlikMod} setKaranlikMod={setKaranlikMod}
           />
-        </div>
+        )}
 
         <p className="text-center text-[11px] text-[#8A8272] pb-6 pt-2">İsmetcan Özkütükçü tarafından tasarlanmıştır</p>
       </div>
+
+      <nav className="alt-bar">
+        {sekmeler.map((t) => (
+          <button key={t.id} onClick={() => setSekme(t.id)} className={sekme === t.id ? "aktif" : ""}>
+            <span className="ikon">{t.ikon}</span>
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
