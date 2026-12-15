@@ -207,6 +207,10 @@
   .tema-koyu .text-\[\#B8B2A4\]{color:#B8B2A4 !important;}
   .tema-koyu .text-\[\#C9A227\]{color:#E5C55C !important;}
 
+  /* Kur kartı altın vurgusu — iki temada 4.5:1 kontrast */
+  .kur-vurgu{color:#8A6D1A;}
+  .tema-koyu .kur-vurgu{color:#E5C55C;}
+
   /* Koyu temada satir ici renkli etiketleri aciga cek */
   .tema-koyu [style^="color: rgb(47, 110, 92)"],.tema-koyu [style*="; color: rgb(47, 110, 92)"]{color:#7FBFA6 !important;}
   .tema-koyu [style^="color: rgb(138, 95, 191)"],.tema-koyu [style*="; color: rgb(138, 95, 191)"]{color:#C39EF0 !important;}
@@ -2399,6 +2403,100 @@ function YaklasanOdeme({ abonelikler, krediler, kartlar }) {
   );
 }
 
+// Anlık altın & döviz kurları — finans.truncgil.com ücretsiz API (anahtarsız, CORS açık)
+const KUR_API = "https://finans.truncgil.com/v3/today.json";
+const KUR_ONBELLEK = "hesap-kitap-kur";
+
+function AltinKurBolumu() {
+  const [kur, setKur] = React.useState(null);
+  const [durum, setDurum] = React.useState("yukleniyor");
+
+  const cevir = (s) => parseFloat(String(s).replace(/\./g, "").replace(",", "."));
+  const bicim = (n, hane) => n.toLocaleString("tr-TR", { minimumFractionDigits: hane, maximumFractionDigits: hane });
+
+  const cek = React.useCallback(async () => {
+    try {
+      const r = await fetch(KUR_API, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const kayit = {
+        gramAltin: { a: cevir(j["gram-altin"].Buying), s: cevir(j["gram-altin"].Selling) },
+        ceyrek: { a: cevir(j["ceyrek-altin"].Buying), s: cevir(j["ceyrek-altin"].Selling) },
+        tamAltin: { a: cevir(j["tam-altin"].Buying), s: cevir(j["tam-altin"].Selling) },
+        gumus: { a: cevir(j["gumus"].Buying), s: cevir(j["gumus"].Selling) },
+        usd: { a: cevir(j["USD"].Buying), s: cevir(j["USD"].Selling) },
+        eur: { a: cevir(j["EUR"].Buying), s: cevir(j["EUR"].Selling) },
+        zaman: j.Update_Date,
+        cekilme: Date.now(),
+      };
+      setKur(kayit);
+      setDurum("hazir");
+      localStorage.setItem(KUR_ONBELLEK, JSON.stringify(kayit));
+    } catch (e) {
+      const onbellek = localStorage.getItem(KUR_ONBELLEK);
+      if (onbellek) {
+        try { setKur(JSON.parse(onbellek)); setDurum("onbellek"); } catch (h) { setDurum("hata"); }
+      } else setDurum("hata");
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const onbellek = localStorage.getItem(KUR_ONBELLEK);
+    if (onbellek) { try { setKur(JSON.parse(onbellek)); setDurum("onbellek"); } catch (h) {} }
+    cek();
+    const t = setInterval(cek, 5 * 60 * 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const satirlar = kur ? [
+    { ad: "Gram Altın", a: bicim(kur.gramAltin.a, 2), s: bicim(kur.gramAltin.s, 2), vurgu: true },
+    { ad: "Çeyrek Altın", a: bicim(kur.ceyrek.a, 0), s: bicim(kur.ceyrek.s, 0) },
+    { ad: "Tam Altın", a: bicim(kur.tamAltin.a, 0), s: bicim(kur.tamAltin.s, 0) },
+    { ad: "Gümüş (gr)", a: bicim(kur.gumus.a, 2), s: bicim(kur.gumus.s, 2) },
+    { ad: "Dolar", a: bicim(kur.usd.a, 4), s: bicim(kur.usd.s, 4) },
+    { ad: "Euro", a: bicim(kur.eur.a, 4), s: bicim(kur.eur.s, 4) },
+  ] : null;
+
+  const durumMetni = {
+    yukleniyor: "Yükleniyor…",
+    hazir: kur ? `Canlı · ${String(kur.zaman).split(" ")[1] || kur.zaman}` : "",
+    onbellek: kur && kur.cekilme ? `Son kur · ${new Date(kur.cekilme).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}` : "Çevrimdışı",
+    hata: "İnternete erişilemedi",
+  }[durum];
+
+  return (
+    <div className="rounded-2xl bg-white p-4 kart-cerceve">
+      <div className="flex items-center justify-between mb-2.5">
+        <p className="text-xs font-medium text-[#6B7280]">Altın & Döviz {durum === "hazir" && <span className="text-[#2F6E5C]">●</span>}</p>
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] text-[#8A8272]">{durumMetni}</span>
+          <button onClick={cek} className="text-sm active:scale-90 transition-transform" aria-label="Kurları yenile" title="Yenile">🔄</button>
+        </div>
+      </div>
+      {satirlar ? (
+        <div>
+          <div className="flex text-[10px] text-[#8A8272] uppercase tracking-wider mb-1">
+            <span className="flex-1"></span>
+            <span className="text-right" style={{ width: 100 }}>Alış</span>
+            <span className="text-right" style={{ width: 100, marginLeft: 12 }}>Satış</span>
+          </div>
+          <div className="space-y-0.5">
+            {satirlar.map((s) => (
+              <div key={s.ad} className="flex items-center py-1">
+                <span className={"flex-1 text-sm " + (s.vurgu ? "text-[#1B2430] font-semibold" : "text-[#4A4438]")}>{s.ad}</span>
+                <span className={"font-mono text-sm tabular-nums text-right " + (s.vurgu ? "text-[#1B2430] font-semibold" : "text-[#4A4438]")} style={{ width: 100 }}>{s.a}</span>
+                <span className={"font-mono text-sm tabular-nums text-right " + (s.vurgu ? "kur-vurgu font-semibold" : "text-[#4A4438]")} style={{ width: 100, marginLeft: 12 }}>{s.s}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-[#8A8272] py-2">{durumMetni}{durum === "hata" ? " — internet bağlantın olduğunda 🔄 ile yenileyebilirsin." : ""}</p>
+      )}
+    </div>
+  );
+}
+
 // Ödeme planını hesaplayan ortak fonksiyon — Banka ve Özet sekmelerinde kullanılır
 function odemePlaniOlustur({ sabitGiderler, abonelikler, krediler, kartlar, bankaBakiye, vadeliYillikFaiz, stopajOrani }) {
   const bugun = new Date();
@@ -2899,6 +2997,8 @@ function HesapKitap() {
             </div>
 
             <YaklasanOdeme abonelikler={abonelikler} krediler={krediler} kartlar={krediKartlari} />
+
+            <AltinKurBolumu />
 
             <div className="rounded-2xl bg-white p-4 kart-cerceve">
               <p className="text-xs font-medium text-[#6B7280] mb-3">Gider dağılımı</p>
