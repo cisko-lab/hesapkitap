@@ -519,8 +519,14 @@ const BANKA_LOGOLARI = {
 };
 
 function BankaLogosu({ banka, boyut = 22 }) {
-  const bilgi = BANKA_LOGOLARI[banka];
-  if (!bilgi) return null;
+  let bilgi = BANKA_LOGOLARI[banka];
+  if (!bilgi) {
+    // Özel bankalar için: isimden sabit renk üreten monogram
+    const renkler = ["#3E5C9A", "#C9A227", "#2F6E5C", "#8A5FBF", "#B24C34", "#0F7B8A", "#7A5C3E"];
+    let toplam = 0;
+    for (const ch of banka) toplam += ch.codePointAt(0) || 0;
+    bilgi = { renk: renkler[toplam % renkler.length], harf: (banka.trim()[0] || "?").toLocaleUpperCase("tr-TR") };
+  }
   if (bilgi.logo) {
     return (
       <span className="inline-flex items-center justify-center rounded-md flex-shrink-0 select-none overflow-hidden"
@@ -686,7 +692,12 @@ function ekstreVerisiCikar(metin) {
   if (kucukMetin.includes("isbank") || kucukMetin.includes("iş bankası")) {
     sonuc.banka = "İş Bankası";
   } else {
-    for (const b of BANKALAR) {
+    let bankaListesi = BANKALAR;
+    try {
+      const kayit = JSON.parse(localStorage.getItem("hesap-kitap-veri") || "{}");
+      if (Array.isArray(kayit.ozelBankalar)) bankaListesi = [...BANKALAR, ...kayit.ozelBankalar];
+    } catch (e) {}
+    for (const b of bankaListesi) {
       const ilkKelime = b.split(" ")[0].toLocaleUpperCase("tr-TR");
       if (ilkKelime === "İŞ") continue; // "iş" kelimesi her ekstrede geçebilir; yukarıda isbank ile yakalanır
       if (buyukMetin.includes(ilkKelime)) { sonuc.banka = b; break; }
@@ -1101,7 +1112,7 @@ function AracGiderBolumu({ kalemler, kartKalemleri, onEkle, onGuncelle, onSil })
   );
 }
 
-function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
+function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil, bankaListesi }) {
   const [banka, setBanka] = useState("");
   const [ad, setAd] = useState("");
   const [taksitTutari, setTaksitTutari] = useState("");
@@ -1202,7 +1213,7 @@ function KrediBolumu({ kalemler, onEkle, onGuncelle, onSil }) {
 
       {duzenlenenId && <p className="text-[11px] text-[#3E5C9A] font-medium mb-1.5">Kredi düzenleniyor</p>}
       <div className="flex flex-wrap gap-1.5 mb-2">
-        {BANKALAR.map((b) => (
+        {(bankaListesi || BANKALAR).map((b) => (
           <button key={b} onClick={() => setBanka(b)} className="text-xs px-2.5 py-1 rounded-full border chip-mavi"
             style={{ backgroundColor: banka === b ? "#3E5C9A" : "transparent", color: banka === b ? "white" : undefined }}>
             {b}
@@ -1976,7 +1987,7 @@ function EkstreIceriAktar({ kartlar, onEkle, onGuncelle, isyeriHafiza }) {
   );
 }
 
-function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil, isyeriHafiza, onHafizaEkle, onHafizaSil }) {
+function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil, isyeriHafiza, onHafizaEkle, onHafizaSil, bankaListesi }) {
   const [banka, setBanka] = useState("");
   const [bakiye, setBakiye] = useState("");
   const [faiz, setFaiz] = useState("3.99");
@@ -2136,7 +2147,7 @@ function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil, isyeriHafiza, onHaf
         {pdfHata && <p className="text-[11px] text-[#B24C34] mb-3">{pdfHata}</p>}
 
         <div className="flex flex-wrap gap-1.5 mb-3">
-          {BANKALAR.map((b) => (
+          {(bankaListesi || BANKALAR).map((b) => (
             <button key={b} onClick={() => setBanka(b)} className="text-xs px-2.5 py-1 rounded-full border chip-banka"
               style={{ backgroundColor: banka === b ? "#C9A227" : "transparent", color: banka === b ? "#14181F" : undefined }}>
               {b}
@@ -2231,16 +2242,34 @@ function YedeklemeBolumu({ veriyiTopla, veriyiGeriYukle }) {
   );
 }
 
-function SifrelerBolumu({ kartSifreleri, setKartSifreleri, sifreHavuzu, setSifreHavuzu, kartlar }) {
+function SifrelerBolumu({ kartSifreleri, setKartSifreleri, sifreHavuzu, setSifreHavuzu, kartlar, ozelBankalar, setOzelBankalar }) {
   const [gosterilen, setGosterilen] = useState({});
   const [duzenlenen, setDuzenlenen] = useState({});
+  const [ozelAcik, setOzelAcik] = useState(false);
+  const [ozelAd, setOzelAd] = useState("");
+  const [ozelHata, setOzelHata] = useState("");
   const ekliBankalar = Object.keys(kartSifreleri || {});
-  const kalanBankalar = BANKALAR.filter((b) => !ekliBankalar.includes(b));
+  const tumBankalar = [...BANKALAR, ...(ozelBankalar || [])];
+  const kalanBankalar = tumBankalar.filter((b) => !ekliBankalar.includes(b));
   const kullanilanBankalar = [...new Set((kartlar || []).map((k) => k.banka))].filter((b) => b && !ekliBankalar.includes(b));
 
   const bankaEkle = (b) => {
     if (!b || ekliBankalar.includes(b)) return;
     setKartSifreleri((s) => ({ ...(s || {}), [b]: "" }));
+  };
+  const ozelBankaEkle = () => {
+    const ad = ozelAd.trim().replace(/\s+/g, " ");
+    if (!ad) return;
+    const kucukAd = ad.toLocaleLowerCase("tr-TR");
+    if (tumBankalar.some((b) => b.toLocaleLowerCase("tr-TR") === kucukAd) || ekliBankalar.some((b) => b.toLocaleLowerCase("tr-TR") === kucukAd)) {
+      setOzelHata("Bu banka zaten listede.");
+      return;
+    }
+    if (setOzelBankalar) setOzelBankalar((l) => [...(l || []), ad]);
+    bankaEkle(ad);
+    setOzelAd("");
+    setOzelHata("");
+    setOzelAcik(false);
   };
   const sifreDegistir = (banka, ham) => {
     const temiz = ham.replace(/\D/g, "").slice(0, 6);
@@ -2330,6 +2359,26 @@ function SifrelerBolumu({ kartSifreleri, setKartSifreleri, sifreHavuzu, setSifre
         {kalanBankalar.map((b) => <option key={b} value={b}>{b}</option>)}
       </select>
 
+      {ozelAcik ? (
+        <div className="mt-2">
+          <div className="flex gap-1.5">
+            <input value={ozelAd} onChange={(e) => { setOzelAd(e.target.value.slice(0, 30)); setOzelHata(""); }}
+              onKeyDown={(e) => e.key === "Enter" && ozelBankaEkle()}
+              placeholder="Banka adı yaz (örn. Enpara)" autoFocus
+              className="flex-1 min-w-0 text-xs rounded-lg border border-[#D8D0BE] bg-white px-2.5 py-2 text-[#1B2430] focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
+              aria-label="Özel banka adı" />
+            <button onClick={ozelBankaEkle} className="rounded-lg px-3 py-2 text-xs font-medium text-white bg-[#6B7280] active:scale-95 flex-shrink-0">Ekle</button>
+            <button onClick={() => { setOzelAcik(false); setOzelAd(""); setOzelHata(""); }} className="rounded-lg px-2.5 py-2 text-xs text-[#8A8272] border border-[#D8D0BE] active:scale-95 flex-shrink-0" aria-label="Vazgeç">✕</button>
+          </div>
+          {ozelHata && <p className="text-[10px] text-[#B24C34] mt-1">{ozelHata}</p>}
+        </div>
+      ) : (
+        <button onClick={() => setOzelAcik(true)}
+          className="w-full text-xs rounded-lg border border-dashed border-[#C9B98F] bg-transparent px-2 py-2 text-[#8A6D1A] mt-2 active:scale-[0.99]">
+          ✏️ Listede olmayan bir bankayı kendin ekle
+        </button>
+      )}
+
       {kullanilanBankalar.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-2">
           {kullanilanBankalar.map((b) => (
@@ -2403,13 +2452,13 @@ function HatirlaticiBolumu() {
   );
 }
 
-function AyarlarBolumu({ veriyiTopla, veriyiGeriYukle, bankaBakiye, setBankaBakiye, vadeliYillikFaiz, setVadeliYillikFaiz, stopajOrani, setStopajOrani, karanlikMod, setKaranlikMod, kartSifreleri, setKartSifreleri, sifreHavuzu, setSifreHavuzu, krediKartlari }) {
+function AyarlarBolumu({ veriyiTopla, veriyiGeriYukle, bankaBakiye, setBankaBakiye, vadeliYillikFaiz, setVadeliYillikFaiz, stopajOrani, setStopajOrani, karanlikMod, setKaranlikMod, kartSifreleri, setKartSifreleri, sifreHavuzu, setSifreHavuzu, krediKartlari, ozelBankalar, setOzelBankalar }) {
   const numaraGirdisi = "text-xs rounded-lg border border-[#D8D0BE] bg-white px-3 py-2 text-[#1B2430] tabular-nums w-24 text-right";
   return (
     <div className="space-y-3 pb-4 anim-gir">
 
       {/* --- Banka kartı şifreleri --- */}
-      <SifrelerBolumu kartSifreleri={kartSifreleri} setKartSifreleri={setKartSifreleri} sifreHavuzu={sifreHavuzu} setSifreHavuzu={setSifreHavuzu} kartlar={krediKartlari} />
+      <SifrelerBolumu kartSifreleri={kartSifreleri} setKartSifreleri={setKartSifreleri} sifreHavuzu={sifreHavuzu} setSifreHavuzu={setSifreHavuzu} kartlar={krediKartlari} ozelBankalar={ozelBankalar} setOzelBankalar={setOzelBankalar} />
 
       {/* --- Finansal oranlar --- */}
       <div className="rounded-2xl bg-white p-5 shadow-sm kart-cerceve">
@@ -3083,6 +3132,7 @@ function HesapKitap() {
   const [stopajOrani, setStopajOrani] = useState(10);
   const [kartSifreleri, setKartSifreleri] = useState({});
   const [sifreHavuzu, setSifreHavuzu] = useState([]);
+  const [ozelBankalar, setOzelBankalar] = useState([]);
   const [karanlikMod, setKaranlikMod] = useState(false);
   const [yukleniyor, setYukleniyor] = useState(true);
 
@@ -3115,6 +3165,7 @@ function HesapKitap() {
         });
         setKartSifreleri(duzeltilmisSifreler);
         setSifreHavuzu(havuz);
+        if (Array.isArray(parsed.ozelBankalar)) setOzelBankalar(parsed.ozelBankalar);
         setKaranlikMod(!!parsed.karanlikMod);
       }
     } catch (e) {}
@@ -3123,8 +3174,8 @@ function HesapKitap() {
 
   useEffect(() => {
     if (yukleniyor) return;
-    localStorage.setItem("hesap-kitap-veri", JSON.stringify({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, karanlikMod }));
-  }, [gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, karanlikMod, yukleniyor]);
+    localStorage.setItem("hesap-kitap-veri", JSON.stringify({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, ozelBankalar, karanlikMod }));
+  }, [gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, ozelBankalar, karanlikMod, yukleniyor]);
 
   useEffect(() => {
     if (yukleniyor) return;
@@ -3270,7 +3321,8 @@ function HesapKitap() {
           <div className="pb-10 anim-gir">
             <KrediBolumu kalemler={krediler} onEkle={(k) => setKrediler((g) => [...g, k])}
               onGuncelle={(k) => setKrediler((g) => g.map((x) => (x.id === k.id ? k : x)))}
-              onSil={(id) => setKrediler((g) => g.filter((x) => x.id !== id))} />
+              onSil={(id) => setKrediler((g) => g.filter((x) => x.id !== id))}
+              bankaListesi={[...BANKALAR, ...ozelBankalar]} />
           </div>
         )}
 
@@ -3290,7 +3342,8 @@ function HesapKitap() {
               onSil={(id) => setKrediKartlari((g) => g.filter((x) => x.id !== id))}
               isyeriHafiza={isyeriHafiza}
               onHafizaEkle={(aciklama, kategori) => setIsyeriHafiza((h) => ({ ...h, [isyeriAnahtari(aciklama)]: kategori }))}
-              onHafizaSil={(aciklama) => setIsyeriHafiza((h) => { const k = { ...h }; delete k[isyeriAnahtari(aciklama)]; return k; })} />
+              onHafizaSil={(aciklama) => setIsyeriHafiza((h) => { const k = { ...h }; delete k[isyeriAnahtari(aciklama)]; return k; })}
+              bankaListesi={[...BANKALAR, ...ozelBankalar]} />
           </div>
         )}
 
@@ -3300,7 +3353,7 @@ function HesapKitap() {
 
         {sekme === "ayarlar" && (
           <AyarlarBolumu
-            veriyiTopla={() => ({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, karanlikMod })}
+            veriyiTopla={() => ({ gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, ozelBankalar, karanlikMod })}
             veriyiGeriYukle={(veri) => {
               setGelirler(veri.gelirler || []);
               setSabitGiderler(veri.sabitGiderler || []);
@@ -3314,9 +3367,11 @@ function HesapKitap() {
               if (veri.stopajOrani != null) setStopajOrani(veri.stopajOrani);
               setKartSifreleri(veri.kartSifreleri || {});
               setSifreHavuzu(Array.isArray(veri.sifreHavuzu) ? veri.sifreHavuzu : []);
+              if (Array.isArray(veri.ozelBankalar)) setOzelBankalar(veri.ozelBankalar);
               if (typeof veri.karanlikMod === "boolean") setKaranlikMod(veri.karanlikMod);
             }}
             kartSifreleri={kartSifreleri} setKartSifreleri={setKartSifreleri} sifreHavuzu={sifreHavuzu} setSifreHavuzu={setSifreHavuzu} krediKartlari={krediKartlari}
+            ozelBankalar={ozelBankalar} setOzelBankalar={setOzelBankalar}
             bankaBakiye={bankaBakiye} setBankaBakiye={setBankaBakiye}
             vadeliYillikFaiz={vadeliYillikFaiz} setVadeliYillikFaiz={setVadeliYillikFaiz}
             stopajOrani={stopajOrani} setStopajOrani={setStopajOrani}
