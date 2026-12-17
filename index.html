@@ -364,22 +364,51 @@ function hesaplaAsgariOdemePlani({ bakiye, aylikFaizYuzde, asgariYuzde, tabanOde
   return { rows, toplamFaiz: Math.round(toplamFaiz), toplamOdeme: Math.round(toplamOdeme), aySayisi: ay, hicBitmiyor, bitmedi: ay >= MAX_AY && bal > 1 };
 }
 
-function sonrakiTekrarGunSayisi(gun) {
-  if (!gun) return null;
+// Resmi tatiller (gün.ay) — 2027 resmi duyuru; 2026 geçmiş; 2028 dini tarihler yaklaşık
+const RESMI_TATILLER = {
+  2026: ["1.1", "20.3", "21.3", "22.3", "23.4", "1.5", "19.5", "27.5", "28.5", "29.5", "30.5", "15.7", "30.8", "29.10"],
+  2027: ["1.1", "9.3", "10.3", "11.3", "23.4", "1.5", "19.5", "16.5", "17.5", "18.5", "19.5", "15.7", "30.8", "29.10"],
+  2028: ["1.1", "26.2", "27.2", "28.2", "5.5", "6.5", "7.5", "8.5", "23.4", "1.5", "19.5", "15.7", "30.8", "29.10"],
+};
+const HAFTA_GUNLERI = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+const AY_YONELME = ["'a", "'a", "'a", "'a", "'a", "'a", "'a", "'a", "'e", "'e", "'a", "'a"];
+
+function resmiTatilMi(d) {
+  const liste = RESMI_TATILLER[d.getFullYear()];
+  return !!liste && liste.includes(`${d.getDate()}.${d.getMonth() + 1}`);
+}
+
+// Hafta sonu veya resmi tatile denk gelen tarihi ilk iş gününe kaydırır
+function isGunuKaydir(d) {
+  const t = new Date(d);
+  let koruma = 0;
+  while ((t.getDay() === 0 || t.getDay() === 6 || resmiTatilMi(t)) && koruma++ < 14) t.setDate(t.getDate() + 1);
+  return t;
+}
+
+// Bir ödeme gününün sonraki vadesi: hafta sonu/resmi tatile denk gelirse ilk iş gününe kayar
+function sonrakiOdemeTarihi(gun) {
   const bugun = new Date();
+  let hedef;
   if (gun === "son") {
-    // Ayın son günü: bu ayın son günü geçmişse (bugün son gün değilse) gelecek ayın son günü
-    let hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 1, 0);
+    hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 1, 0);
     if (hedef < new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) {
       hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 2, 0);
     }
-    return Math.round((hedef - new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) / 86400000);
+  } else {
+    hedef = new Date(bugun.getFullYear(), bugun.getMonth(), gun);
+    if (hedef < new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) {
+      hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 1, gun);
+    }
   }
-  let hedef = new Date(bugun.getFullYear(), bugun.getMonth(), gun);
-  if (hedef < new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) {
-    hedef = new Date(bugun.getFullYear(), bugun.getMonth() + 1, gun);
-  }
-  return Math.round((hedef - new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())) / 86400000);
+  const kaydirilmis = isGunuKaydir(hedef);
+  return { tarih: kaydirilmis, orijinal: hedef, kaydirildi: kaydirilmis.getTime() !== hedef.getTime() };
+}
+
+function sonrakiTekrarGunSayisi(gun) {
+  if (!gun) return null;
+  const sifirGunu = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  return Math.round((sonrakiOdemeTarihi(gun).tarih - sifirGunu) / 86400000);
 }
 
 // "son" değerini sıralamada ayın son günü (31) gibi davrandığımız değer
@@ -409,7 +438,13 @@ function hatirlatmaBildirimiGonder() {
     if (localStorage.getItem("hesap-kitap-bildirim-gun") === bugunAnahtari) return false;
     const bugunler = kalemler.filter((k) => sonrakiTekrarGunSayisi(k.gun) === 0);
     const yarinlar = kalemler.filter((k) => sonrakiTekrarGunSayisi(k.gun) === 1);
-    const satir = (k) => `${k.ikon} ${k.ad}${k.tutar != null ? " · " + tl(k.tutar) : ""}`;
+    const satir = (k) => {
+      const bilgi = sonrakiOdemeTarihi(k.gun);
+      const kaydi = bilgi.kaydirildi
+        ? ` (↩ ${HAFTA_GUNLERI[bilgi.orijinal.getDay()]} günü, tatil/hafta sonu nedeniyle ilk iş günü)`
+        : "";
+      return `${k.ikon} ${k.ad}${k.tutar != null ? " · " + tl(k.tutar) : ""}${kaydi}`;
+    };
     let baslik = null, govde = "";
     if (bugunler.length) {
       baslik = `🔔 Bugün ${bugunler.length} ödemen var`;
@@ -440,9 +475,9 @@ function takvimDosyasiniIndir() {
       "X-WR-CALNAME:Hesap Kitap Ödemeler",
     ];
     kalemler.forEach((k, i) => {
-      const kalan = sonrakiTekrarGunSayisi(k.gun);
-      if (kalan === null) return;
-      const tarih = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + kalan);
+      const bilgi = sonrakiOdemeTarihi(k.gun);
+      if (!bilgi) return;
+      const tarih = bilgi.tarih;
       const ozet = `${k.ikon} ${k.ad}${k.tutar != null ? " — " + tl(k.tutar) : " (ayın bakiyesine göre)"}`.replace(/[,;]/g, " ");
       satirlar.push(
         "BEGIN:VEVENT",
@@ -451,7 +486,7 @@ function takvimDosyasiniIndir() {
         `DTSTART;VALUE=DATE:${tarihKod(tarih)}`,
         `RRULE:FREQ=MONTHLY;BYMONTHDAY=${byAyGunu(k.gun)};COUNT=12`,
         `SUMMARY:${ozet}`,
-        "DESCRIPTION:Hesap Kitap hatirlatmasi - onaydan once kisiyi dogrula",
+        "DESCRIPTION:Hesap Kitap hatirlatmasi. Odeme gunu hafta sonu veya resmi tatile denk gelirse ilk is gunune kayar - uygulamayi kontrol et",
         "END:VEVENT"
       );
     });
@@ -2527,7 +2562,10 @@ function YaklasanOdeme({ abonelikler, krediler, kartlar }) {
     ...krediler.map((k) => ({ ad: `${k.banka} · ${k.ad}`, tutar: k.tutar, gun: k.gun, ikon: "🏦" })),
     ...kartlar.map((k) => ({ ad: `${k.banka} · son ödeme`, tutar: null, gun: k.gun, ikon: "💳" })),
   ]
-    .map((k) => ({ ...k, kalan: sonrakiTekrarGunSayisi(k.gun) }))
+    .map((k) => {
+      const bilgi = sonrakiOdemeTarihi(k.gun);
+      return { ...k, kalan: bilgi.tarih.getTime() ? Math.round((bilgi.tarih - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 86400000) : null, kaydirildi: bilgi.kaydirildi, yeniTarih: bilgi.tarih };
+    })
     .filter((k) => k.kalan !== null && k.kalan <= 7)
     .sort((a, b) => a.kalan - b.kalan);
 
@@ -2538,15 +2576,20 @@ function YaklasanOdeme({ abonelikler, krediler, kartlar }) {
       <p className="text-xs font-medium text-[#6B7280] mb-2.5">Yaklaşan ödemeler · 7 gün</p>
       <div className="space-y-0.5">
         {kalemler.map((k, i) => (
-          <div key={i} className="flex items-center justify-between py-1.5">
-            <div className="flex items-center gap-2.5 text-sm min-w-0">
-              <span className="text-base">{k.ikon}</span>
-              <span className="text-[#1B2430] truncate">{k.ad}</span>
-              {k.kalan === 0
-                ? <span className="text-[11px] font-semibold text-[#B24C34] whitespace-nowrap">bugün</span>
-                : <span className="text-[11px] text-[#8A8272] whitespace-nowrap">{k.kalan} gün</span>}
+          <div key={i} className="py-1.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5 text-sm min-w-0">
+                <span className="text-base">{k.ikon}</span>
+                <span className="text-[#1B2430] truncate">{k.ad}</span>
+                {k.kalan === 0
+                  ? <span className="text-[11px] font-semibold text-[#B24C34] whitespace-nowrap">bugün</span>
+                  : <span className="text-[11px] text-[#8A8272] whitespace-nowrap">{k.kalan} gün</span>}
+              </div>
+              {k.tutar != null && <span className="font-mono text-sm text-[#4A4438] whitespace-nowrap ml-2">{tl(k.tutar)}</span>}
             </div>
-            {k.tutar != null && <span className="font-mono text-sm text-[#4A4438] whitespace-nowrap ml-2">{tl(k.tutar)}</span>}
+            {k.kaydirildi && (
+              <p className="text-[10px] text-[#3E5C9A] mt-0.5 ml-[26px]">↩ {HAFTA_GUNLERI[k.yeniTarih.getDay()]} {k.yeniTarih.getDate()} {AY_ADLARI[k.yeniTarih.getMonth()]}{AY_YONELME[k.yeniTarih.getMonth()]} — tatil/hafta sonu nedeniyle ilk iş günü</p>
+            )}
           </div>
         ))}
       </div>
@@ -2666,7 +2709,7 @@ function odemePlaniOlustur({ sabitGiderler, abonelikler, krediler, kartlar, bank
       const cekilisTarihi = new Date(odemeTarihi);
       cekilisTarihi.setDate(cekilisTarihi.getDate() - 1);
       const vadeGun = Math.max(Math.round((cekilisTarihi - bugun) / 86400000), 0);
-      return { ...k, kalanGun, odemeTarihi, cekilisTarihi, vadeGun, getir: k.tutar * vadeGun * gunlukFaizNet };
+      return { ...k, kalanGun, odemeTarihi, cekilisTarihi, vadeGun, getir: k.tutar * vadeGun * gunlukFaizNet, kaydirildi: sonrakiOdemeTarihi(k.gun).kaydirildi };
     })
     .sort((a, b) => a.kalanGun - b.kalanGun);
   const toplamOdeme = odemeler.reduce((s, k) => s + k.tutar, 0);
@@ -2808,7 +2851,7 @@ function OzetOdemePlani({ sabitGiderler, abonelikler, krediler, kartlar, bankaBa
               </div>
               <div className="flex items-center justify-between mt-1 text-[10px]">
                 <span className="text-[#8A8272]">
-                  📤 Ödeme: <b className="text-[#4A4438]">{plan.tarihEtiketi(k.odemeTarihi)}</b>
+                  📤 Ödeme: <b className="text-[#4A4438]">{plan.tarihEtiketi(k.odemeTarihi)}</b>{k.kaydirildi && <span className="text-[#3E5C9A] font-medium"> ↩ ilk iş günü</span>}
                   {" · "}🏦 Hesaptan çekiliş: <b className="text-[#4A4438]">{plan.tarihEtiketi(k.cekilisTarihi)}</b>
                 </span>
                 <span className="whitespace-nowrap font-medium text-[#2F6E5C]">{k.vadeGun} gün vadeli · +{tl(k.getir)}</span>
