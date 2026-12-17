@@ -2190,9 +2190,100 @@ function KartlarBolumu({ kartlar, onEkle, onGuncelle, onSil, isyeriHafiza, onHaf
   );
 }
 
+// ---------- Otomatik yedek (5 günde bir, seçilen klasöre sessiz yazım) ----------
+const YEDEK_ARALIGI_MS = 5 * 24 * 60 * 60 * 1000;
+const YEDEK_TUT_SAYISI = 6;
+
+function yedekDBAc() {
+  return new Promise((coz) => {
+    const istek = indexedDB.open("hesap-kitap-yedek", 1);
+    istek.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains("anahtarlar")) e.target.result.createObjectStore("anahtarlar"); };
+    istek.onsuccess = (e) => coz(e.target.result);
+    istek.onerror = () => coz(null);
+  });
+}
+async function yedekKlasoruOku() {
+  const db = await yedekDBAc();
+  if (!db) return null;
+  return new Promise((coz) => {
+    const istek = db.transaction("anahtarlar", "readonly").objectStore("anahtarlar").get("yedekKlasoru");
+    istek.onsuccess = () => coz(istek.result || null);
+    istek.onerror = () => coz(null);
+  });
+}
+async function yedekKlasoruYaz(handle) {
+  const db = await yedekDBAc();
+  if (!db) return;
+  return new Promise((coz) => {
+    const tx = db.transaction("anahtarlar", "readwrite");
+    tx.objectStore("anahtarlar").put(handle, "yedekKlasoru");
+    tx.oncomplete = () => coz();
+    tx.onerror = () => coz();
+  });
+}
+async function yedekKlasoruSil() {
+  const db = await yedekDBAc();
+  if (!db) return;
+  return new Promise((coz) => {
+    const tx = db.transaction("anahtarlar", "readwrite");
+    tx.objectStore("anahtarlar").delete("yedekKlasoru");
+    tx.oncomplete = () => coz();
+    tx.onerror = () => coz();
+  });
+}
+async function otomatikYedekYaz(handle, veri) {
+  const izin = await handle.queryPermission({ mode: "readwrite" });
+  if (izin !== "granted") return "izin-yok";
+  const tarih = new Date().toISOString().slice(0, 10);
+  const dosya = await handle.getFileHandle(`hesap-kitap-yedek-${tarih}.json`, { create: true });
+  const akis = await dosya.createWritable();
+  await akis.write(JSON.stringify(veri, null, 2));
+  await akis.close();
+  // eski yedekleri temizle — son 6 tanesini tut
+  const adlar = [];
+  for await (const ad of handle.keys()) { if (ad.startsWith("hesap-kitap-yedek-") && ad.endsWith(".json")) adlar.push(ad); }
+  adlar.sort();
+  while (adlar.length > YEDEK_TUT_SAYISI) { try { await handle.removeEntry(adlar.shift()); } catch (e) { break; } }
+  localStorage.setItem("hesap-kitap-otomatik-yedek-tarih", String(Date.now()));
+  return "ok";
+}
+
 function YedeklemeBolumu({ veriyiTopla, veriyiGeriYukle }) {
   const [hata, setHata] = useState("");
   const [basarili, setBasarili] = useState(false);
+  const [otoDurum, setOtoDurum] = useState("kontrol"); // kontrol|kapali|hazir|izin-yok|destek-yok
+  const [otoMesaj, setOtoMesaj] = useState("");
+
+  const otoYenile = React.useCallback(async () => {
+    if (!window.showDirectoryPicker) { setOtoDurum("destek-yok"); return; }
+    const h = await yedekKlasoruOku();
+    if (!h) { setOtoDurum("kapali"); return; }
+    const izin = await h.queryPermission({ mode: "readwrite" });
+    setOtoDurum(izin === "granted" ? "hazir" : "izin-yok");
+  }, []);
+  React.useEffect(() => { otoYenile(); }, []);
+
+  const otoKlasorSec = async () => {
+    try {
+      const h = await window.showDirectoryPicker({ mode: "readwrite" });
+      await yedekKlasoruYaz(h);
+      const r = await otomatikYedekYaz(h, veriyiTopla());
+      setOtoDurum("hazir");
+      setOtoMesaj(r === "ok" ? "İlk yedek alındı ✓ Bundan sonra 5 günde bir, uygulamayı açınca kendiliğinden yedeklenecek." : "Klasör seçildi — izni bir sonraki adımda onaylaman istenebilir.");
+      otoYenile();
+    } catch (e) { /* kullanıcı vazgeçti */ }
+  };
+  const otoSimdi = async () => {
+    const h = await yedekKlasoruOku();
+    if (!h) return;
+    let izin = await h.queryPermission({ mode: "readwrite" });
+    if (izin !== "granted") { try { izin = await h.requestPermission({ mode: "readwrite" }); } catch (e) {} }
+    if (izin !== "granted") { setOtoDurum("izin-yok"); return; }
+    const r = await otomatikYedekYaz(h, veriyiTopla());
+    if (r === "ok") { setOtoDurum("hazir"); setOtoMesaj("Yedek alındı ✓"); }
+    else setOtoDurum("izin-yok");
+  };
+  const otoKaldir = async () => { await yedekKlasoruSil(); localStorage.removeItem("hesap-kitap-otomatik-yedek-tarih"); setOtoDurum("kapali"); setOtoMesaj(""); };
 
   const disaAktar = () => {
     const veri = veriyiTopla();
@@ -2238,6 +2329,41 @@ function YedeklemeBolumu({ veriyiTopla, veriyiGeriYukle }) {
       </div>
       {basarili && <p className="text-[11px] text-[#2F6E5C] font-medium mt-2">Yedek başarıyla geri yüklendi.</p>}
       {hata && <p className="text-[11px] text-[#B24C34] mt-2">{hata}</p>}
+
+      <div className="mt-3 pt-3 ince-cizgi">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-medium text-[#1B2430]">⏱️ Otomatik yedek · 5 günde bir</p>
+          {otoDurum === "hazir" && <span className="text-[10px] text-[#2F6E5C] font-medium flex-shrink-0">açık ✓</span>}
+        </div>
+        {otoDurum === "kontrol" && <p className="text-[10px] text-[#8A8272] mt-1">Kontrol ediliyor…</p>}
+        {otoDurum === "destek-yok" && <p className="text-[10px] text-[#8A8272] mt-1">Bu tarayıcı/telefon otomatik dosya yazmayı desteklemiyor — elle yedek indirip sakla.</p>}
+        {otoDurum === "kapali" && (
+          <button onClick={otoKlasorSec} className="mt-1.5 w-full text-xs rounded-lg border border-dashed border-[#C9B98F] bg-transparent px-2 py-2 text-[#8A6D1A] active:scale-[0.99]">
+            📂 Yedek klasörü seç ve otomatik yedeği başlat
+          </button>
+        )}
+        {otoDurum === "izin-yok" && (
+          <button onClick={otoSimdi} className="mt-1.5 w-full text-xs rounded-lg py-2 font-medium text-white bg-[#6B7280] active:scale-95">
+            🔓 İzin ver ve yedekle
+          </button>
+        )}
+        {otoDurum === "hazir" && (() => {
+          const son = Number(localStorage.getItem("hesap-kitap-otomatik-yedek-tarih") || 0);
+          const kalan = son ? Math.max(0, Math.ceil((YEDEK_ARALIGI_MS - (Date.now() - son)) / 86400000)) : 0;
+          return (
+            <div className="flex items-center justify-between mt-1.5 gap-2">
+              <span className="text-[10px] text-[#8A8272]">
+                {son ? `Son yedek: ${new Date(son).toLocaleDateString("tr-TR")} · ${kalan === 0 ? "sıradaki: uygulamayı açınca" : `sıradaki: ~${kalan} gün`}` : ""}
+              </span>
+              <span className="flex gap-2 flex-shrink-0">
+                <button onClick={otoSimdi} className="text-[11px] text-[#3E5C9A] font-medium active:scale-95">Şimdi</button>
+                <button onClick={otoKaldir} className="text-[11px] text-[#B24C34]/70 font-medium active:scale-95">Kapat</button>
+              </span>
+            </div>
+          );
+        })()}
+        {otoMesaj && <p className="text-[10px] text-[#2F6E5C] mt-1 leading-relaxed">{otoMesaj}</p>}
+      </div>
     </div>
   );
 }
@@ -3185,6 +3311,22 @@ function HesapKitap() {
       const t = setInterval(hatirlatmaBildirimiGonder, 60 * 60 * 1000);
       return () => clearInterval(t);
     }
+  }, [yukleniyor]);
+
+  useEffect(() => {
+    if (yukleniyor) return;
+    // Otomatik yedek: klasor izni verilmisse ve 5 gun gecmisse sessizce yazar
+    (async () => {
+      try {
+        const h = await yedekKlasoruOku();
+        if (!h) return;
+        const izin = await h.queryPermission({ mode: "readwrite" });
+        if (izin !== "granted") return;
+        const son = Number(localStorage.getItem("hesap-kitap-otomatik-yedek-tarih") || 0);
+        if (son && Date.now() - son < YEDEK_ARALIGI_MS) return;
+        await otomatikYedekYaz(h, { gelirler, sabitGiderler, abonelikler, aracGiderleri, krediler, krediKartlari, isyeriHafiza, bankaBakiye, vadeliYillikFaiz, stopajOrani, kartSifreleri, sifreHavuzu, ozelBankalar, karanlikMod });
+      } catch (e) {}
+    })();
   }, [yukleniyor]);
 
   const toplamGelir = gelirler.reduce((s, k) => s + k.tutar, 0);
